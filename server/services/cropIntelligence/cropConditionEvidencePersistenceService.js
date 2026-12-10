@@ -10,7 +10,7 @@ const {
 } = require("../../scientific/cropIntelligence/spatialTemporalChangeEvidenceContract");
 
 const MANIFEST_FILENAME = "crop-condition-evidence.json";
-const MANIFEST_SCHEMA_VERSION = 1;
+const MANIFEST_SCHEMA_VERSION = 2;
 const PROCESSING_VERSION = "1.0.0";
 
 function isValidIsoDate(value) {
@@ -369,6 +369,22 @@ async function checkReusableCropConditionEvidence({
         throw error;
     }
 
+    if (
+        manifest.temporalComparison?.baselineDate !==
+            expectedIdentity.baseline.date ||
+        manifest.temporalComparison?.comparisonDate !==
+            expectedIdentity.comparison.date ||
+        manifest.temporalNdviChangeImage?.fileName !==
+            rasterFileName ||
+        manifest.temporalNdviChangeImage?.relativePath !==
+            rasterFileName
+    ) {
+        return {
+            reusable: false,
+            reason: "temporal_comparison_metadata_invalid"
+        };
+    }
+
     const contract =
         manifest.spatialTemporalChangeEvidence;
 
@@ -494,6 +510,17 @@ async function saveCropConditionEvidence({
     const manifest = {
         schemaVersion: MANIFEST_SCHEMA_VERSION,
         createdAt: new Date().toISOString(),
+
+        temporalComparison: {
+            baselineDate: identity.baseline.date,
+            comparisonDate: identity.comparison.date
+        },
+
+        temporalNdviChangeImage: {
+            fileName: rasterFileName,
+            relativePath: rasterFileName
+        },
+
         identity,
         raster: rasterMetadata,
         evidence: evidenceMetadata,
@@ -702,6 +729,22 @@ async function findPublishedCropConditionEvidence({
         return {
             published: false,
             reason: "evidence_metadata_invalid"
+        };
+    }
+
+    if (
+        manifest.temporalComparison?.baselineDate !==
+            identity.baseline.date ||
+        manifest.temporalComparison?.comparisonDate !==
+            identity.comparison.date ||
+        manifest.temporalNdviChangeImage?.fileName !==
+            rasterFileName ||
+        manifest.temporalNdviChangeImage?.relativePath !==
+            rasterFileName
+    ) {
+        return {
+            published: false,
+            reason: "temporal_comparison_metadata_invalid"
         };
     }
 

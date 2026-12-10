@@ -356,7 +356,9 @@ const stubs = [
 
         buildCropConditionEvidencePaths: () => ({
             outputDirectory: "test/crop-condition",
-            rasterPath: "test/crop-condition/NDVI_CHANGE.tif",
+            rasterFileName: "NDVI_CHANGE_20260801_20260908.tif",
+            rasterPath:
+                "test/crop-condition/NDVI_CHANGE_20260801_20260908.tif",
             manifestPath:
                 "test/crop-condition/crop-condition-evidence.json"
         }),

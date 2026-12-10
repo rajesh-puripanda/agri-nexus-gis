@@ -30,6 +30,12 @@ const originalModules = new Map(
 const calls = {};
 const state = {};
 
+const TEMPORAL_CHANGE_FILENAME =
+    "NDVI_CHANGE_20260801_20260908.tif";
+
+const TEMPORAL_CHANGE_PATH =
+    `test/crop-condition/${TEMPORAL_CHANGE_FILENAME}`;
+
 function resetState() {
     calls.findPublishedCropConditionEvidence = [];
     calls.ensureCropConditionTemporalRasterRenderCache = [];
@@ -37,9 +43,9 @@ function resetState() {
     state.result = {
         published: true,
         comparisonId: "CROP-CONDITION-NDVI-TEST",
-        rasterPath: "test/crop-condition/NDVI_CHANGE.tif",
+        rasterPath: TEMPORAL_CHANGE_PATH,
         raster: {
-            fileName: "NDVI_CHANGE.tif"
+            fileName: TEMPORAL_CHANGE_FILENAME
         }
     };
 
@@ -149,7 +155,7 @@ test("serves a verified Crop Condition temporal-change GeoTIFF", async () => {
         calls.ensureCropConditionTemporalRasterRenderCache,
         [{
             comparisonId: "CROP-CONDITION-NDVI-TEST",
-            sourcePath: "test/crop-condition/NDVI_CHANGE.tif"
+            sourcePath: TEMPORAL_CHANGE_PATH
         }]
     );
 
