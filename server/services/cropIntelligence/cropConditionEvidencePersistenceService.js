@@ -13,6 +13,10 @@ const MANIFEST_FILENAME = "crop-condition-evidence.json";
 const MANIFEST_SCHEMA_VERSION = 2;
 const PROCESSING_VERSION = "1.0.0";
 
+const {
+    getFileSha256
+} = require("./cropConditionFileChecksumCacheService");
+
 function isValidIsoDate(value) {
     if (
         typeof value !== "string" ||
@@ -65,32 +69,9 @@ function stableStringify(value) {
     return JSON.stringify(value);
 }
 
+
 async function calculateFileSha256(filePath) {
-    const hash = crypto.createHash("sha256");
-    const file = await fs.open(filePath, "r");
-
-    try {
-        const buffer = Buffer.alloc(1024 * 1024);
-        let position = 0;
-
-        while (true) {
-            const { bytesRead } = await file.read(
-                buffer,
-                0,
-                buffer.length,
-                position
-            );
-
-            if (bytesRead === 0) break;
-
-            hash.update(buffer.subarray(0, bytesRead));
-            position += bytesRead;
-        }
-
-        return hash.digest("hex");
-    } finally {
-        await file.close();
-    }
+    return getFileSha256(filePath);
 }
 
 function buildCropConditionComparisonId({

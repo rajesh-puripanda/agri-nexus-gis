@@ -4,6 +4,10 @@ const path = require("path");
 const crypto = require("crypto");
 const NO_DATA_VALUE = -9999;
 const PRODUCT_CODE = "NDVI_TEMPORAL_CHANGE";
+const {
+    invalidateFileSha256
+} = require("./cropConditionFileChecksumCacheService");
+
 function isValidIsoDate(value) {
     if (
         typeof value !== "string" ||
@@ -296,6 +300,7 @@ async function writeCropConditionTemporalChangeRaster({
         await handle.close();
         handle = null;
 
+        invalidateFileSha256(destination);
         await fs.rename(temporaryPath, destination);
 
         return {
