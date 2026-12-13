@@ -85,6 +85,95 @@
     selectedSpatialCoverage: null,
   };
 
+  let decisionSupportSoilContext = null;
+  let decisionSupportCropContext = null;
+
+  function renderAgriculturalDecisionSupport() {
+    const container = document.getElementById(
+      "agriculturalDecisionSupportContent"
+    );
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    function addSection(title, value) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h4");
+      heading.textContent = title;
+      section.appendChild(heading);
+
+      const details = document.createElement("pre");
+      details.textContent =
+        value == null
+          ? "No evidence available."
+          : JSON.stringify(value, null, 2);
+
+      section.appendChild(details);
+      container.appendChild(section);
+    }
+
+    if (!decisionSupportSoilContext &&
+        !decisionSupportCropContext) {
+      const message = document.createElement("p");
+      message.className = "analysis-empty-state";
+      message.textContent =
+        "Select a soil sample or generate Crop Condition Evidence to begin.";
+      container.appendChild(message);
+      return;
+    }
+
+    if (decisionSupportSoilContext) {
+      const { sampleId, report } = decisionSupportSoilContext;
+
+      addSection(
+        `Soil Evidence — Sample ${sampleId}`,
+        {
+          sample: report.sample,
+          laboratoryResults: report.laboratoryResults,
+          interpretation: report.interpretation,
+        }
+      );
+
+      addSection(
+        "Sample-level Crop Suitability",
+        report.cropSuitability
+      );
+
+      addSection(
+        "Soil Management Evidence",
+        report.managementPlan
+      );
+    }
+
+    if (decisionSupportCropContext) {
+      const { sceneId, observationDate, interpretation } =
+        decisionSupportCropContext;
+
+      addSection(
+        `Crop Condition Evidence — NDVI — ${observationDate}`,
+        {
+          sceneId,
+          observationDate,
+          overallInterpretation: interpretation.overallInterpretation,
+          indexInterpretations: interpretation.indexInterpretations,
+          calibrationStatus: "not_calibrated",
+          limitation:
+            "Evidence only. This is not a crop diagnosis. Crop-specific calibration is required.",
+        }
+      );
+    }
+
+    const limitation = document.createElement("p");
+    limitation.className = "analysis-empty-state";
+    limitation.textContent =
+      "Soil laboratory observations represent individual sampling locations. " +
+      "Sentinel-2 observations represent raster coverage. " +
+      "These evidence sources have different spatial scopes and are not interchangeable.";
+
+    container.appendChild(limitation);
+  }
+
   function getSentinel2SpatialContext() {
     const map =
       typeof window.getMap === "function"
@@ -553,6 +642,37 @@ observationCount:
     ) {
       comparisonSelect.value = "";
     }
+
+        const loadedComparison = cropNdviTemporalComparison;
+
+    if (
+      loadedComparison &&
+      (
+        loadedComparison.baselineSceneId !== baselineSelect.value ||
+        loadedComparison.comparisonSceneId !== comparisonSelect.value
+      )
+    ) {
+      cropNdviTemporalChangeRenderSequence++;
+
+      clearCropNdviTemporalChangeLayer();
+
+      cropNdviTemporalComparison = null;
+
+      const controls = document.getElementById(
+        "cropTemporalLayerControls"
+      );
+
+      if (controls) controls.hidden = true;
+
+      const content = document.getElementById(
+        "cropTemporalComparisonOutput"
+      );
+
+      if (content) {
+        content.textContent =
+          "Observation selection changed. Generate the temporal comparison to view the updated result.";
+      }
+    }
   }
   function bindCropNdviControls() {
     // Continuous NDVI controls
@@ -654,6 +774,9 @@ observationCount:
 
     sentinel2ObservationContext.selectedSpatialCoverage =
       null;
+
+    decisionSupportCropContext = null;
+    renderAgriculturalDecisionSupport();
 
     const {
       selectedObservation,
@@ -914,8 +1037,10 @@ observationCount:
 
     sentinel2ObservationContext.selectedSceneId =
       observation.sceneId;
-      sentinel2ObservationContext.selectedObservationDate =
-        String(observation.acquisitionDate || "").slice(0, 10);
+    sentinel2ObservationContext.selectedObservationDate =
+      String(observation.acquisitionDate || "").slice(0, 10);
+    decisionSupportCropContext = null;
+    renderAgriculturalDecisionSupport();
 
     // Invalidate previous Crop raster requests and clear both overlays.
     cropNdviRenderSequence++;
@@ -4795,6 +4920,13 @@ observationCount:
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Interpretation request failed.");
       }
+      // Ignore results belonging to an observation that is no longer selected.
+      if (
+        sceneId !== sentinel2ObservationContext.selectedSceneId ||
+        observationDate !== sentinel2ObservationContext.selectedObservationDate
+      ) {
+        return;
+      }
 
       updateRemoteSensingProgress(
         55,
@@ -4802,6 +4934,13 @@ observationCount:
       );
 
       const interpretation = result.interpretation;
+      decisionSupportCropContext = {
+        sceneId,
+        observationDate,
+        interpretation,
+      };
+
+      renderAgriculturalDecisionSupport();
       content.replaceChildren();
 
       const heading = document.createElement("h4");
@@ -4856,10 +4995,16 @@ observationCount:
             `Evidence interpretation generated, but the Crop raster could not be displayed: ${rasterError.message}`;
           content.appendChild(rasterNotice);
         }
-    } catch (error) {
-      if (content) content.textContent =
-        error.message || "Unable to generate interpretation.";
-    } finally {
+      } catch (error) {
+        if (
+          sceneId === sentinel2ObservationContext.selectedSceneId &&
+          observationDate === sentinel2ObservationContext.selectedObservationDate &&
+          content
+        ) {
+          content.textContent =
+            error.message || "Unable to generate interpretation.";
+        }
+      } finally {
       button.disabled = false;
       setRemoteSensingBusy(false);
       setApplicationProcessingLock(false);
@@ -5177,6 +5322,12 @@ observationCount:
       );
 
       const result = await response.json();
+      if (
+        baselineSelect?.value !== baselineSceneId ||
+        comparisonSelect?.value !== comparisonSceneId
+      ) {
+        return;
+      }
 
       if (!response.ok || !result.success) {
         throw new Error(
@@ -5391,6 +5542,24 @@ observationCount:
     bindCropNdviControls();
     loadSentinel2ProcessedDates();
   }
+
+  window.AgriNexusDecisionSupport = {
+    setSoilReport(sampleId, report) {
+      if (!report) return;
+
+      decisionSupportSoilContext = {
+        sampleId,
+        report,
+      };
+
+      renderAgriculturalDecisionSupport();
+    },
+
+    clearSoilReport() {
+      decisionSupportSoilContext = null;
+      renderAgriculturalDecisionSupport();
+    },
+  };
 
   window.openRemoteSensingTool =
     openRemoteSensingTool;

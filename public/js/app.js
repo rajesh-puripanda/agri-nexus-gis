@@ -22,13 +22,14 @@
 
 let soilSamplesLoadingPromise = null;
 let analysisPanelsInitialized = false;
+let selectedSoilReportRequestSequence = 0;
 
 // ============================================================
 // DOM READY
 // ============================================================
 
 /* ============================================================
-   AGRINEXUS GIS â€” MAP WORKSPACE STATE
+   AGRINEXUS GIS Ã¢â‚¬â€ MAP WORKSPACE STATE
    ------------------------------------------------------------
    Preserves the analytical map state when navigating to
    Historical Analysis and returning to the main map.
@@ -1001,7 +1002,24 @@ window.handleSoilSampleSelected = function handleSoilSampleSelected(sample) {
   selectedSoilSample = sample;
 
   renderSelectedSoilSample(sample);
+  const cropSuitabilityContent =
+    document.getElementById("cropSuitabilityContent");
 
+  if (cropSuitabilityContent) {
+    cropSuitabilityContent.innerHTML = `
+      <p class="analysis-empty-state">
+        Loading crop suitability for
+        ${escapeHtml(sample.sample_code || "selected sample")}...
+      </p>
+    `;
+  }
+
+  if (
+    window.AgriNexusDecisionSupport &&
+    typeof window.AgriNexusDecisionSupport.clearSoilReport === "function"
+  ) {
+    window.AgriNexusDecisionSupport.clearSoilReport();
+  }
   loadSelectedSampleReport(sample.id);
 };
 
@@ -1013,11 +1031,18 @@ async function loadSelectedSampleReport(sampleId) {
   if (sampleId === null || sampleId === undefined) {
     return;
   }
+  const requestSequence = ++selectedSoilReportRequestSequence;
 
   try {
     console.log(`Loading complete report for selected sample ${sampleId}...`);
 
     const report = await loadCompleteSoilReport(sampleId);
+    if (
+      requestSequence !== selectedSoilReportRequestSequence ||
+      String(window.getSelectedSoilSample()?.id) !== String(sampleId)
+    ) {
+      return;
+    }
 
     console.log("Selected sample complete report:", report);
 
@@ -1041,7 +1066,15 @@ async function loadSelectedSampleReport(sampleId) {
     renderSingleCropSuitabilityReport(report);
 
     renderSingleSoilManagementReport(report);
+
+    window.AgriNexusDecisionSupport?.setSoilReport(
+      sampleId,
+      report
+    );
   } catch (error) {
+    if (requestSequence !== selectedSoilReportRequestSequence) {
+      return;
+    }
     console.error(
       `Failed to load complete report for selected sample ${sampleId}:`,
       error,
@@ -1082,9 +1115,22 @@ function synchronizeSelectedSample(samples) {
 // ============================================================
 
 function clearSelectedSoilSample() {
-  selectedSoilSample = null;
+  selectedSoilReportRequestSequence++;
 
+  window.AgriNexusDecisionSupport?.clearSoilReport();
+  selectedSoilSample = null;
   renderSelectedSampleEmpty();
+
+  const cropSuitabilityContent =
+    document.getElementById("cropSuitabilityContent");
+
+  if (cropSuitabilityContent) {
+    cropSuitabilityContent.innerHTML = `
+      <p class="analysis-empty-state">
+        Select a soil sample to view crop suitability.
+      </p>
+    `;
+  }
 }
 
 // ============================================================
@@ -1129,33 +1175,33 @@ function renderSelectedSoilSample(sample) {
 
   const sampleCode = escapeHtml(sample.sample_code || "Unnamed Sample");
 
-  const sampleDate = escapeHtml(sample.sample_date || "â€”");
+  const sampleDate = escapeHtml(sample.sample_date || "Ã¢â‚¬â€");
 
-  const depthFrom = escapeHtml(sample.depth_from_cm ?? "â€”");
+  const depthFrom = escapeHtml(sample.depth_from_cm ?? "Ã¢â‚¬â€");
 
-  const depthTo = escapeHtml(sample.depth_to_cm ?? "â€”");
+  const depthTo = escapeHtml(sample.depth_to_cm ?? "Ã¢â‚¬â€");
 
-  const ph = escapeHtml(sample.ph ?? "â€”");
+  const ph = escapeHtml(sample.ph ?? "Ã¢â‚¬â€");
 
-  const nitrogen = escapeHtml(sample.nitrogen ?? "â€”");
+  const nitrogen = escapeHtml(sample.nitrogen ?? "Ã¢â‚¬â€");
 
-  const phosphorus = escapeHtml(sample.phosphorus ?? "â€”");
+  const phosphorus = escapeHtml(sample.phosphorus ?? "Ã¢â‚¬â€");
 
-  const potassium = escapeHtml(sample.potassium ?? "â€”");
+  const potassium = escapeHtml(sample.potassium ?? "Ã¢â‚¬â€");
 
-  const organicCarbon = escapeHtml(sample.organic_carbon ?? "â€”");
+  const organicCarbon = escapeHtml(sample.organic_carbon ?? "Ã¢â‚¬â€");
 
-  const ec = escapeHtml(sample.electrical_conductivity ?? "â€”");
+  const ec = escapeHtml(sample.electrical_conductivity ?? "Ã¢â‚¬â€");
 
-  const texture = escapeHtml(sample.soil_texture || "â€”");
+  const texture = escapeHtml(sample.soil_texture || "Ã¢â‚¬â€");
 
   const formattedLatitude = Number.isFinite(latitude)
     ? latitude.toFixed(7)
-    : "â€”";
+    : "Ã¢â‚¬â€";
 
   const formattedLongitude = Number.isFinite(longitude)
     ? longitude.toFixed(7)
-    : "â€”";
+    : "Ã¢â‚¬â€";
 
   container.innerHTML = `
     <div class="selected-sample-card">
@@ -1170,18 +1216,28 @@ function renderSelectedSoilSample(sample) {
 
           <p>
             Soil Sample ID:
-            ${escapeHtml(sample.id ?? "â€”")}
+            ${escapeHtml(sample.id ?? "Ã¢â‚¬â€")}
           </p>
 
         </div>
 
-        <button
-          type="button"
-          class="selected-sample-map-button"
-          id="focusSelectedSample"
-        >
-          Locate on Map
-        </button>
+        <div class="selected-sample-actions">
+          <button
+            type="button"
+            class="selected-sample-map-button"
+            id="focusSelectedSample"
+          >
+            Locate on Map
+          </button>
+
+          <button
+            type="button"
+            class="selected-sample-clear-button"
+            id="clearSelectedSample"
+          >
+            Clear Selection
+          </button>
+        </div>
 
       </div>
 
@@ -1299,6 +1355,18 @@ function renderSelectedSoilSample(sample) {
   if (focusButton && typeof focusSampleMarker === "function") {
     focusButton.addEventListener("click", () => {
       focusSampleMarker(sample.id);
+    });
+  }
+
+  const clearButton = document.getElementById("clearSelectedSample");
+
+  if (clearButton) {
+    clearButton.addEventListener("click", () => {
+      clearSelectedSoilSample();
+
+      if (typeof setSelectedSoilSample === "function") {
+        setSelectedSoilSample(null);
+      }
     });
   }
 }
@@ -2144,25 +2212,34 @@ function renderCropSuitabilityFromReports(samples, reports) {
 // ============================================================
 
 function renderSingleCropSuitabilityReport(report) {
-  const container = getAnalysisPanelContent("Crop Suitability");
+  const containers = [
+    getAnalysisPanelContent("Crop Suitability"),
+    document.getElementById("cropSuitabilityContent"),
+  ].filter(Boolean);
 
-  if (!container || !report) {
+  if (!report) {
     return;
   }
 
-  container.innerHTML = "";
+  containers.forEach((container) => {
+    container.innerHTML = "";
 
-  if (!report.cropSuitability) {
-    container.innerHTML = `
-      <div class="recommendation-empty">
-        No crop suitability data available.
-      </div>
-    `;
+    if (!report.cropSuitability) {
+      container.innerHTML = `
+        <div class="recommendation-empty">
+          No crop suitability data available.
+        </div>
+      `;
 
-    return;
-  }
+      return;
+    }
 
-  renderCropSuitabilityRecord(report.sample || {}, report, container);
+    renderCropSuitabilityRecord(
+      report.sample || {},
+      report,
+      container,
+    );
+  });
 }
 
 // ============================================================
@@ -2833,19 +2910,24 @@ function renderRecommendationError(message) {
 // ============================================================
 
 function renderCropSuitabilityError(message) {
-  const container = getAnalysisPanelContent("Crop Suitability");
+  const containers = [
+    getAnalysisPanelContent("Crop Suitability"),
+    document.getElementById("cropSuitabilityContent"),
+  ].filter(Boolean);
 
-  if (!container) {
-    return;
-  }
+  containers.forEach((container) => {
+    container.innerHTML = `
+      <div class="recommendation-error">
+        Unable to load crop suitability.
 
-  container.innerHTML = `
-    <div class="recommendation-error">
-      Unable to load crop suitability.
-
-      ${message ? `<br><small>${escapeHtml(message)}</small>` : ""}
-    </div>
-  `;
+        ${
+          message
+            ? `<br><small>${escapeHtml(message)}</small>`
+            : ""
+        }
+      </div>
+    `;
+  });
 }
 
 // ============================================================

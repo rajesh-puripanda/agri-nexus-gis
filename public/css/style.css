@@ -4085,3 +4085,49 @@ PRINT
   justify-content: space-between;
   font-variant-numeric: tabular-nums;
 }
+
+/* Selected sample card actions */
+.selected-sample-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.selected-sample-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.selected-sample-map-button,
+.selected-sample-clear-button {
+  padding: 7px 12px;
+  border: 1px solid #c8d1cc;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.selected-sample-map-button {
+  background: #edf5ef;
+  color: #285b38;
+}
+
+.selected-sample-clear-button {
+  background: #ffffff;
+  color: #a33b35;
+  border-color: #d9b7b4;
+}
+
+.selected-sample-map-button:hover {
+  background: #dcecdf;
+}
+
+.selected-sample-clear-button:hover {
+  background: #fbefee;
+}
