@@ -251,6 +251,26 @@ function hasMatchingWindowGrid(observations, commonFootprint) {
 }
 
 async function postCropConditionTemporalInterpretation(req, res) {
+
+        const requestStartedAt = process.hrtime.bigint();
+        let previousStageAt = requestStartedAt;
+
+        const logTemporalStage = stage => {
+            const now = process.hrtime.bigint();
+
+            console.log("[Temporal timing]", {
+                stage,
+                elapsedMs: Number(
+                    (now - previousStageAt) / 1000000n
+                ),
+                totalMs: Number(
+                    (now - requestStartedAt) / 1000000n
+                )
+            });
+
+            previousStageAt = now;
+        };
+
     try {
         const indexCode = String(req.body?.indexCode || "")
             .trim()
@@ -304,6 +324,8 @@ async function postCropConditionTemporalInterpretation(req, res) {
                 sceneId
             });
 
+            logTemporalStage(`Product lookup completed: ${observationDate}`);
+
             if (!product?.availability?.continuous) {
                 return res.status(404).json({
                     success: false,
@@ -318,6 +340,8 @@ async function postCropConditionTemporalInterpretation(req, res) {
                 sceneDirectory: product.productionDirectory,
                 indexCode
             });
+
+            logTemporalStage(`Raster inspection completed: ${observationDate}`);
 
             if (
                 rasterMetadata?.observation?.acquisitionDate !== observationDate ||
@@ -355,6 +379,7 @@ async function postCropConditionTemporalInterpretation(req, res) {
         const commonFootprint = calculateCommonFootprint(
             resolvedProducts.map(item => item.rasterMetadata)
         );
+        logTemporalStage("Common footprint calculated");
 
         // Read observation statistics within the common footprint.
         const observations = [];
@@ -367,6 +392,9 @@ async function postCropConditionTemporalInterpretation(req, res) {
                 indexCode,
                 window: commonFootprint.windows[index]
             });
+            logTemporalStage(
+                `Observation statistics completed: ${item.observationDate}`
+            );
 
             if (
                 observation?.observation?.observationDate !== item.observationDate ||
@@ -436,6 +464,7 @@ async function postCropConditionTemporalInterpretation(req, res) {
 
         const compositionWorkflowResult =
             await processTemporalCompositionWorkflow(compositionRequest);
+        logTemporalStage("Temporal composition completed");
 
         const analysisRequest =
             createTemporalAnalysisWorkflowRequest({
@@ -455,6 +484,7 @@ async function postCropConditionTemporalInterpretation(req, res) {
 
         const analysisWorkflowResult =
             await processTemporalAnalysisWorkflow(analysisRequest);
+        logTemporalStage("Temporal analysis completed");
 
         const temporalChange = analysisWorkflowResult.result;
         let pixelWiseChangeProduct = null;
@@ -502,6 +532,7 @@ async function postCropConditionTemporalInterpretation(req, res) {
                     outputDirectory: paths.outputDirectory,
                     expectedIdentity: identity
                 });
+            logTemporalStage("Evidence cache validation completed");
 
             console.log("[Temporal cache check]", {
                 comparisonId,
@@ -612,6 +643,7 @@ async function postCropConditionTemporalInterpretation(req, res) {
 
         const interpretation =
             processCropConditionInterpretation(evidence);
+        logTemporalStage("Temporal request completed");
 
         return res.status(200).json({
             success: true,

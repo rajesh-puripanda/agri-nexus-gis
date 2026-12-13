@@ -5,6 +5,12 @@ const path = require("node:path");
 const geotiff = require("geotiff");
 
 const {
+    createPublishedIndexObservationStatisticsCacheIdentity,
+    readPublishedIndexObservationStatisticsCache,
+    writePublishedIndexObservationStatisticsCache
+} = require("./publishedIndexObservationStatisticsCacheService");
+
+const {
     getIndexDefinition
 } = require("../../../scientific/remoteSensing/indices/indexRegistry");
 
@@ -281,7 +287,65 @@ async function createPublishedIndexObservation({
             Math.max(analysisOrigin[1], oppositeY)
         ];
 
-        let validPixelCount = 0;
+        let statistics = null;
+        let cacheIdentity = null;
+
+        try {
+            cacheIdentity =
+                await createPublishedIndexObservationStatisticsCacheIdentity({
+                    rasterPath,
+                    identity: {
+                        adapter: "published-index-observation-adapter",
+                        statisticsAlgorithmVersion: 1,
+                        observationDate: String(
+                            product.acquisitionDate ||
+                            manifest.observation.acquisitionDate
+                        ).slice(0, 10),
+                        sceneId: manifest.observation.sceneId,
+                        indexCode: normalizedIndexCode,
+                        definitionValidRange: definition.validRange,
+                        rasterName,
+                        width,
+                        height,
+                        noData,
+                        origin,
+                        resolution,
+                        geoKeys,
+                        pixelWindow
+                    }
+                });
+
+            const cachedStatistics =
+                await readPublishedIndexObservationStatisticsCache(
+                    cacheIdentity
+                );
+
+            if (
+                cachedStatistics &&
+                cachedStatistics.validPixelCount +
+                    cachedStatistics.noDataPixelCount === pixelCount
+            ) {
+                statistics = cachedStatistics;
+                console.info(
+                    "[Observation statistics cache] Hit",
+                    normalizedIndexCode
+                );
+            }
+        } catch (error) {
+            console.warn(
+                "[Observation statistics cache] Lookup failed; scanning raster.",
+                error.message
+            );
+        }
+
+        if (!statistics) {
+            console.info(
+                "[Observation statistics cache] Miss",
+                normalizedIndexCode
+            );
+        }
+
+        if (!statistics) {        let validPixelCount = 0;
         let noDataPixelCount = 0;
         let minimum = Infinity;
         let maximum = -Infinity;
@@ -354,6 +418,29 @@ async function createPublishedIndexObservation({
                 "Published raster contains no valid pixels."
             );
         }
+        statistics = {
+            validPixelCount,
+            noDataPixelCount,
+            minimum,
+            maximum,
+            mean: sum / validPixelCount,
+            outOfRangePixelCount
+        };
+
+        if (cacheIdentity) {
+            try {
+                await writePublishedIndexObservationStatisticsCache({
+                    ...cacheIdentity,
+                    statistics
+                });
+            } catch (error) {
+                console.warn(
+                    "[Observation statistics cache] Write failed.",
+                    error.message
+                );
+            }
+        }
+        }
 
         const acquisitionDate = String(
             product.acquisitionDate ||
@@ -388,11 +475,11 @@ async function createPublishedIndexObservation({
             },
 
             statistics: {
-                validPixelCount,
-                noDataPixelCount,
-                minimum,
-                maximum,
-                mean: sum / validPixelCount
+                validPixelCount: statistics.validPixelCount,
+                noDataPixelCount: statistics.noDataPixelCount,
+                minimum: statistics.minimum,
+                maximum: statistics.maximum,
+                mean: statistics.mean
             },
 
             spatialContext: {
@@ -412,7 +499,7 @@ async function createPublishedIndexObservation({
                 source: "published_continuous_index_raster",
                 rasterFile: rasterName,
                 productionManifest: METADATA_FILE_NAME,
-                outOfRangePixelCount,
+                outOfRangePixelCount: statistics.outOfRangePixelCount,
                 pixelWindow: [...pixelWindow],
                 fullRasterDimensions: {
                     width,
