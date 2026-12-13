@@ -2,8 +2,8 @@
 
 ## Master Architecture & Development Guide
 
-**Version:** 1.0 — Foundation Architecture
-**Status:** Phase 0 — Architecture & Foundation Frozen — v1.0
+**Version:** 1.0 â€” Foundation Architecture
+**Status:** Phase 0 â€” Architecture & Foundation Frozen â€” v1.0
 **Concept:** Integrated Agricultural Intelligence through GIS
 **Repository:** `agri-nexus-gis`
 
@@ -51,7 +51,7 @@ The existing Soil Analysis GIS document remains the working documentation for th
 
 ## 2.2 Official Descriptive Name
 
-**AgriNexus GIS — Integrated Agricultural Intelligence through GIS**
+**AgriNexus GIS â€” Integrated Agricultural Intelligence through GIS**
 
 ## 2.3 Core Concept
 
@@ -151,25 +151,25 @@ All scientific processing should follow:
 
 ```text
 Input
-  ¦
+  Â¦
   ?
 Validation
-  ¦
+  Â¦
   ?
 Normalization
-  ¦
+  Â¦
   ?
 Scientific Calculation
-  ¦
+  Â¦
   ?
 Classification
-  ¦
+  Â¦
   ?
 Spatial Processing
-  ¦
+  Â¦
   ?
 Analytical Result
-  ¦
+  Â¦
   ?
 Visualization / Reporting
 ```
@@ -242,7 +242,7 @@ AgriNexus GIS is organized into major intelligence domains.
 
 ```text
 AgriNexus GIS
-¦
+Â¦
 +-- Soil Intelligence
 +-- Spatial Intelligence
 +-- Remote Sensing
@@ -256,7 +256,7 @@ AgriNexus GIS
 
 ---
 
-# 6. Domain A — Soil Intelligence
+# 6. Domain A â€” Soil Intelligence
 
 The existing Soil Analysis GIS becomes the foundation of AgriNexus Soil Intelligence.
 
@@ -303,7 +303,7 @@ Existing mature functionality should be preserved and migrated incrementally rat
 
 ---
 
-# 7. Domain B — Remote Sensing Intelligence
+# 7. Domain B â€” Remote Sensing Intelligence
 
 Remote sensing is the second major scientific subsystem.
 
@@ -313,16 +313,16 @@ AgriNexus should use a common index engine rather than implementing each index a
 
 ### Vegetation
 
-* NDVI — Normalized Difference Vegetation Index
-* EVI — Enhanced Vegetation Index
-* SAVI — Soil Adjusted Vegetation Index
-* GNDVI — Green Normalized Difference Vegetation Index
-* ARVI — Atmospherically Resistant Vegetation Index
+* NDVI â€” Normalized Difference Vegetation Index
+* EVI â€” Enhanced Vegetation Index
+* SAVI â€” Soil Adjusted Vegetation Index
+* GNDVI â€” Green Normalized Difference Vegetation Index
+* ARVI â€” Atmospherically Resistant Vegetation Index
 
 ### Water / Moisture
 
-* NDWI — Normalized Difference Water Index
-* NDMI — Normalized Difference Moisture Index
+* NDWI â€” Normalized Difference Water Index
+* NDMI â€” Normalized Difference Moisture Index
 
 ### Future Indices
 
@@ -340,7 +340,7 @@ Each spectral index should be represented as a scientific definition.
 
 ```text
 Index
- ¦
+ Â¦
  +-- Code
  +-- Name
  +-- Description
@@ -357,7 +357,7 @@ Example:
 
 ```text
 NDVI
- ¦
+ Â¦
  +-- Formula: (NIR - Red) / (NIR + Red)
  +-- Inputs: NIR, Red
  +-- Output: continuous raster/value
@@ -371,7 +371,7 @@ The visualization layer only presents the result.
 
 ---
 
-# 9. Domain C — Agricultural Intelligence
+# 9. Domain C â€” Agricultural Intelligence
 
 This domain converts soil and remote-sensing information into agricultural information.
 
@@ -411,7 +411,7 @@ Potential future indicators:
 
 ---
 
-# 10. Domain D — Spatial Intelligence
+# 10. Domain D â€” Spatial Intelligence
 
 Spatial Intelligence provides reusable GIS capabilities to all domains.
 
@@ -435,7 +435,7 @@ Spatial functionality should become reusable platform infrastructure rather than
 
 ---
 
-# 11. Domain E — Temporal Intelligence
+# 11. Domain E â€” Temporal Intelligence
 
 Agriculture is inherently temporal.
 
@@ -467,7 +467,7 @@ Historical soil datasets and satellite observations should progressively use the
 
 ---
 
-# 12. Domain F — Agricultural Zoning
+# 12. Domain F â€” Agricultural Zoning
 
 Zoning converts continuous analytical results into meaningful spatial regions.
 
@@ -499,7 +499,7 @@ Zoning converts continuous analytical results into meaningful spatial regions.
 
 ---
 
-# 13. Domain G — Integrated Analytical Reporting
+# 13. Domain G â€” Integrated Analytical Reporting
 
 Reporting is a platform-level capability.
 
@@ -636,21 +636,21 @@ Recommended long-term organization:
 
 ```text
 server/
-¦
+Â¦
 +-- controllers/
 +-- routes/
 +-- services/
-¦   +-- soil/
-¦   +-- spatial/
-¦   +-- interpolation/
-¦   +-- historical/
-¦   +-- fertility/
-¦   +-- remoteSensing/
-¦   +-- indices/
-¦   +-- crop/
-¦   +-- zoning/
-¦   +-- reporting/
-¦
+Â¦   +-- soil/
+Â¦   +-- spatial/
+Â¦   +-- interpolation/
+Â¦   +-- historical/
+Â¦   +-- fertility/
+Â¦   +-- remoteSensing/
+Â¦   +-- indices/
+Â¦   +-- crop/
+Â¦   +-- zoning/
+Â¦   +-- reporting/
+Â¦
 +-- repositories/
 +-- validators/
 +-- models/
@@ -672,30 +672,30 @@ The frontend is the GIS workspace and presentation layer.
 
 ```text
 AgriNexus GIS Frontend
-¦
+Â¦
 +-- GIS Workspace
-¦   +-- Map
-¦   +-- Layer Management
-¦   +-- Spatial Interaction
-¦   +-- Map Controls
-¦
+Â¦   +-- Map
+Â¦   +-- Layer Management
+Â¦   +-- Spatial Interaction
+Â¦   +-- Map Controls
+Â¦
 +-- Analytical Workspace
-¦   +-- Soil Intelligence
-¦   +-- Spatial Intelligence
-¦   +-- Interpolation
-¦   +-- Historical / Temporal
-¦   +-- Remote Sensing
-¦   +-- Spectral Indices
-¦   +-- Crop Intelligence
-¦   +-- Agricultural Zoning
-¦
+Â¦   +-- Soil Intelligence
+Â¦   +-- Spatial Intelligence
+Â¦   +-- Interpolation
+Â¦   +-- Historical / Temporal
+Â¦   +-- Remote Sensing
+Â¦   +-- Spectral Indices
+Â¦   +-- Crop Intelligence
+Â¦   +-- Agricultural Zoning
+Â¦
 +-- Reporting Workspace
-¦   +-- Integrated Reports
-¦   +-- Tables
-¦   +-- Charts
-¦   +-- Statistics
-¦   +-- Export
-¦
+Â¦   +-- Integrated Reports
+Â¦   +-- Tables
+Â¦   +-- Charts
+Â¦   +-- Statistics
+Â¦   +-- Export
+Â¦
 +-- Common UI
     +-- Notifications
     +-- Loading / Progress
@@ -712,13 +712,13 @@ The intended flow is:
 
 ```text
 Frontend
-   ¦
+   Â¦
    ?
 API
-   ¦
+   Â¦
    ?
 Scientific Service
-   ¦
+   Â¦
    ?
 Repository / Data Source
 ```
@@ -727,7 +727,7 @@ Never:
 
 ```text
 Frontend
-   ¦
+   Â¦
    ?
 Scientific Formula
 ```
@@ -760,7 +760,7 @@ The major workspace redesign is deliberately a **late-stage activity**.
 
 Target:
 
-**Phase 11 — AgriNexus Workspace**
+**Phase 11 â€” AgriNexus Workspace**
 
 Until then, working UI functionality should be preserved and improved only where necessary for active scientific development.
 
@@ -984,22 +984,22 @@ The transition from Soil Analysis GIS to AgriNexus GIS follows:
 
 ```text
 Existing Soil Analysis GIS
-          ¦
+          Â¦
           ?
 Freeze working functionality
-          ¦
+          Â¦
           ?
 Establish AgriNexus architecture
-          ¦
+          Â¦
           ?
 Add new domain services
-          ¦
+          Â¦
           ?
 Integrate existing soil services
-          ¦
+          Â¦
           ?
 Gradually refactor
-          ¦
+          Â¦
           ?
 Rename / migrate where justified
 ```
@@ -1008,11 +1008,11 @@ This protects the substantial scientific and testing work already completed.
 
 ---
 
-# 29. Phase 0 — Architecture & Foundation
+# 29. Phase 0 â€” Architecture & Foundation
 
 Phase 0 establishes the architectural foundation before large-scale restructuring.
 
-## 0.1 — AgriNexus Project Identity & Naming
+## 0.1 â€” AgriNexus Project Identity & Naming
 
 Establish:
 
@@ -1026,7 +1026,7 @@ Establish:
 
 **Status: Complete**
 
-## 0.2 — Master Repository Architecture
+## 0.2 â€” Master Repository Architecture
 
 Establish:
 
@@ -1045,7 +1045,7 @@ The current frontend is preserved while its architectural boundaries are documen
 
 The final UI redesign is deferred to Phase 11.
 
-## 0.3 — Domain / Module Boundaries
+## 0.3 â€” Domain / Module Boundaries
 
 Define:
 
@@ -1061,7 +1061,7 @@ Define:
 
 **Status: Complete**
 
-## 0.4 — Data Architecture
+## 0.4 â€” Data Architecture
 
 Define:
 
@@ -1074,7 +1074,7 @@ Define:
 
 **Status: Complete**
 
-## 0.5 — API Conventions
+## 0.5 â€” API Conventions
 
 Define:
 
@@ -1087,13 +1087,13 @@ Define:
 
 **Status: Complete**
 
-## 0.6 — Scientific Result Contracts
+## 0.6 â€” Scientific Result Contracts
 
 Define common analytical result structures and scientific metadata.
 
 **Status: Complete**
 
-## 0.7 — Testing Architecture
+## 0.7 â€” Testing Architecture
 
 Define:
 
@@ -1107,7 +1107,7 @@ Define:
 
 **Status: Complete**
 
-## 0.8 — Git / Checkpoint & Documentation Strategy
+## 0.8 â€” Git / Checkpoint & Documentation Strategy
 
 Define:
 
@@ -1120,9 +1120,9 @@ Define:
 
 **Status: Complete**
 
-## 0.9 — Soil Analysis GIS ? AgriNexus Migration Plan
+## 0.9 â€” Soil Analysis GIS ? AgriNexus Migration Plan
 
-### 0.9.1 — Migration Objective
+### 0.9.1 â€” Migration Objective
 
 The mature Soil Analysis GIS implementation is the foundation of the AgriNexus GIS Soil Intelligence domain.
 
@@ -1134,7 +1134,7 @@ The governing migration principle remains:
 
 **Extend first. Refactor second. Rename last.**
 
-### 0.9.2 — Current Migration Baseline
+### 0.9.2 â€” Current Migration Baseline
 
 The existing Soil Analysis GIS implementation already provides mature functionality that is required by AgriNexus GIS, including:
 
@@ -1154,7 +1154,7 @@ These capabilities are treated as the established implementation baseline for th
 
 Phase 0.9 does not replace this functionality. It establishes how it is carried forward.
 
-### 0.9.3 — Repository Identity
+### 0.9.3 â€” Repository Identity
 
 The Git repository already represents the AgriNexus GIS project.
 
@@ -1166,7 +1166,7 @@ No repository rename is required as part of Phase 0.9.
 
 The repository identity therefore remains aligned with the AgriNexus GIS product identity.
 
-### 0.9.4 — Package Identity
+### 0.9.4 â€” Package Identity
 
 The Node.js package currently retains the historical package identity:
 
@@ -1183,7 +1183,7 @@ A future package rename must update both:
 
 The rename must be performed deliberately as a separate validated change.
 
-### 0.9.5 — Documentation Identity
+### 0.9.5 â€” Documentation Identity
 
 The architecture authority for the new system is:
 
@@ -1205,7 +1205,7 @@ These documents are not renamed or deleted solely for branding consistency durin
 
 The AgriNexus architecture document remains the forward-looking architectural source of truth.
 
-### 0.9.6 — Source-Code Identity
+### 0.9.6 â€” Source-Code Identity
 
 The existing source tree contains historical references to Soil Analysis GIS in comments, diagnostic messages, tests, and implementation documentation.
 
@@ -1225,7 +1225,7 @@ Existing source identity is preserved where changing it provides no functional o
 
 Future source-level renaming may be performed incrementally when a component is deliberately refactored or migrated.
 
-### 0.9.7 — API Compatibility
+### 0.9.7 â€” API Compatibility
 
 Existing working API paths and endpoint contracts are preserved during Phase 0.9.
 
@@ -1244,7 +1244,7 @@ If an API/resource name requires future replacement, the change must include:
 
 API compatibility therefore takes precedence over cosmetic renaming.
 
-### 0.9.8 — Database Compatibility
+### 0.9.8 â€” Database Compatibility
 
 The existing database schema and persistence model are retained during Phase 0.9.
 
@@ -1254,7 +1254,7 @@ Existing tables, columns, relationships, and data remain the persistence foundat
 
 Any future database migration must be justified by architectural value and must include migration safety, validation, rollback consideration, and regression testing.
 
-### 0.9.9 — Scientific Implementation Preservation
+### 0.9.9 â€” Scientific Implementation Preservation
 
 The mature scientific implementation is treated as a protected foundation of AgriNexus GIS.
 
@@ -1277,7 +1277,7 @@ Backend scientific services remain the scientific authority.
 
 Frontend code remains responsible for presentation, interaction, and visualization rather than independently reproducing scientific rules.
 
-### 0.9.10 — Test and Regression Preservation
+### 0.9.10 â€” Test and Regression Preservation
 
 Existing tests and scientific validation are preserved throughout migration.
 
@@ -1287,7 +1287,7 @@ Where a component is renamed, refactored, or replaced, its existing behavioral c
 
 Phase 0.9 therefore treats the current validated test suite as part of the migration baseline.
 
-### 0.9.11 — Migration Rules
+### 0.9.11 â€” Migration Rules
 
 The following rules govern the transition:
 
@@ -1308,7 +1308,7 @@ The governing sequence is:
 
 **Extend ? Refactor ? Rename**
 
-### 0.9.12 — Future Rename Candidates
+### 0.9.12 â€” Future Rename Candidates
 
 The following items are identified as potential future rename candidates, but are not renamed in Phase 0.9:
 
@@ -1325,7 +1325,7 @@ The following items are identified as potential future rename candidates, but ar
 
 These are candidates, not commitments.
 
-### 0.9.13 — Migration Definition of Done
+### 0.9.13 â€” Migration Definition of Done
 
 Phase 0.9 is complete when:
 
@@ -1342,7 +1342,7 @@ Phase 0.9 is complete when:
 - The architecture document records the migration decision.
 - The completed phase is validated and checkpointed in Git.
 
-### 0.9.14 — Phase 0.9 Decision
+### 0.9.14 â€” Phase 0.9 Decision
 
 The mature Soil Analysis GIS implementation is formally adopted as the implementation foundation for the AgriNexus GIS Soil Intelligence domain.
 
@@ -1356,13 +1356,13 @@ The migration strategy is therefore:
 
 **Status: Complete after validation and Git checkpoint.**
 
-## 0.10 — Freeze Architecture v1.0
+## 0.10 â€” Freeze Architecture v1.0
 
-Phase 0.10 reviews and freezes the Phase 0 architectural foundation established through Phases 0.1–0.9.
+Phase 0.10 reviews and freezes the Phase 0 architectural foundation established through Phases 0.1â€“0.9.
 
 The freeze establishes Architecture v1.0 as the baseline for subsequent AgriNexus GIS development.
 
-### 0.10.1 — Architecture Freeze Scope
+### 0.10.1 â€” Architecture Freeze Scope
 
 The frozen Phase 0 architecture includes:
 
@@ -1378,7 +1378,7 @@ The frozen Phase 0 architecture includes:
 
 These areas constitute the approved architectural foundation for continued development.
 
-### 0.10.2 — Frozen Architectural Principles
+### 0.10.2 â€” Frozen Architectural Principles
 
 The following principles are frozen as Architecture v1.0:
 
@@ -1391,7 +1391,7 @@ The following principles are frozen as Architecture v1.0:
 - Controlled Git checkpoints
 - Extend first. Refactor second. Rename last.
 
-### 0.10.3 — Freeze Boundary
+### 0.10.3 â€” Freeze Boundary
 
 Architecture v1.0 freezes the established architectural direction. It does not freeze implementation development.
 
@@ -1399,7 +1399,7 @@ Future implementation work may continue within the frozen architecture.
 
 Architectural changes that materially alter the frozen foundation must be explicitly documented, reviewed, validated, and checkpointed in Git.
 
-### 0.10.4 — Post-Freeze Change Control
+### 0.10.4 â€” Post-Freeze Change Control
 
 After Architecture v1.0 is frozen:
 
@@ -1413,7 +1413,7 @@ After Architecture v1.0 is frozen:
 
 The purpose of change control is to preserve architectural coherence while allowing the platform to evolve.
 
-### 0.10.5 — Architecture v1.0 Freeze Decision
+### 0.10.5 â€” Architecture v1.0 Freeze Decision
 
 The Phase 0 architecture is formally frozen as Architecture v1.0.
 
@@ -1423,13 +1423,13 @@ The freeze confirms that the platform foundation is sufficiently defined to proc
 
 The governing principle remains: **Extend ? Refactor ? Rename**.
 
-**Status: Complete — Architecture v1.0 Frozen**
+**Status: Complete â€” Architecture v1.0 Frozen**
 
 ---
 
 # 30. Master Development Roadmap
 
-## Phase 0 — Architecture & Foundation
+## Phase 0 â€” Architecture & Foundation
 
 **Status: Current**
 
@@ -1439,7 +1439,7 @@ Deliverable:
 
 ---
 
-## Phase 1 — Soil Intelligence Foundation
+## Phase 1 â€” Soil Intelligence Foundation
 
 Migrate/freeze mature Soil Analysis GIS functionality.
 
@@ -1461,7 +1461,7 @@ Includes:
 
 ---
 
-## Phase 2 — Integrated Analytical Reporting
+## Phase 2 â€” Integrated Analytical Reporting
 
 Complete and stabilize integrated reporting.
 
@@ -1482,7 +1482,7 @@ Includes:
 
 ---
 
-## Phase 3 — Remote-Sensing Foundation
+## Phase 3 â€” Remote-Sensing Foundation
 
 Introduce the remote-sensing data model.
 
@@ -1500,7 +1500,7 @@ Includes:
 
 ---
 
-## Phase 4 — Spectral Index Engine
+## Phase 4 â€” Spectral Index Engine
 
 Implement a reusable index framework.
 
@@ -1530,7 +1530,7 @@ Each index receives:
 
 ---
 
-## Phase 5 — Temporal Remote-Sensing Analysis
+## Phase 5 â€” Temporal Remote-Sensing Analysis
 
 Add time-series intelligence.
 
@@ -1574,7 +1574,7 @@ A separate temporal-analysis product estimates the frequency of bare-soil eviden
 
 ---
 
-## Phase 6 — Crop Intelligence
+## Phase 6 â€” Crop Intelligence
 
 Build crop-specific analytical models.
 
@@ -1618,7 +1618,7 @@ remote-sensing-derived crop condition.
 
 ---
 
-## Phase 7 — Agricultural Zoning
+## Phase 7 â€” Agricultural Zoning
 
 Combine authoritative analytical layers into agricultural zoning
 surfaces and, where scientifically justified, integrated management
@@ -1719,7 +1719,7 @@ Existing H1/H2 soil observations remain contextual evidence and must not be trea
 
 Crop-condition interpretation therefore remains evidence-only and calibration-dependent until authoritative calibration evidence and its scientific validation are established.
 
-### Phase 7.1 — Agricultural Zoning Architecture & Existing-Layer Contract
+### Phase 7.1 â€” Agricultural Zoning Architecture & Existing-Layer Contract
 
 Phase 7.1 establishes the architectural boundary between existing
 analytical layers and future agricultural zoning integration.
@@ -1771,9 +1771,9 @@ Source:
 
 The existing assessment is based on:
 
-* Soil texture — 40%
-* Soil reaction — 30%
-* Electrical conductivity / salinity — 30%
+* Soil texture â€” 40%
+* Soil reaction â€” 30%
+* Electrical conductivity / salinity â€” 30%
 
 The service provides:
 
@@ -1892,17 +1892,17 @@ unchanged.
 
 Planned sequence:
 
-* **7.1 — Agricultural Zoning Architecture & Existing-Layer Contract**
-* **7.2 — Fertility Zoning Spatial Contract**
-* **7.3 — Suitability Spatialization Design**
-* **7.4 — Vegetation / Moisture / Risk Layer Availability Audit**
-* **7.5 — Integrated Agricultural Zone Contract**
-* **7.6 — Implementation only where authoritative inputs exist**
+* **7.1 â€” Agricultural Zoning Architecture & Existing-Layer Contract**
+* **7.2 â€” Fertility Zoning Spatial Contract**
+* **7.3 â€” Suitability Spatialization Design**
+* **7.4 â€” Vegetation / Moisture / Risk Layer Availability Audit**
+* **7.5 â€” Integrated Agricultural Zone Contract**
+* **7.6 â€” Implementation only where authoritative inputs exist**
 
-**Status:** Phase 7.1 — Architecture contract established
+**Status:** Phase 7.1 â€” Architecture contract established
 
 ---
-### Phase 7.2 — Fertility Zoning Spatial Contract
+### Phase 7.2 â€” Fertility Zoning Spatial Contract
 
 Phase 7.2 formalizes the existing overall soil fertility zoning
 implementation as an authoritative spatial analytical surface.
@@ -2190,11 +2190,11 @@ introduced.
 
 Existing fertility zoning implementation remains unchanged.
 
-**Status:** Phase 7.2 — Existing fertility zoning spatial contract
+**Status:** Phase 7.2 â€” Existing fertility zoning spatial contract
 established
 
 ---
-## Phase 8 — Integrated Agricultural Intelligence
+## Phase 8 â€” Integrated Agricultural Intelligence
 
 Combine:
 
@@ -2218,7 +2218,7 @@ into a unified analytical framework.
 
 ---
 
-## Phase 9 — Advanced Analytics
+## Phase 9 â€” Advanced Analytics
 
 Potential capabilities:
 
@@ -2234,7 +2234,7 @@ These should only be introduced after underlying data and scientific contracts a
 
 **Status:** Planned
 
-### Phase 9.1 — Statistical Analysis Foundation
+### Phase 9.1 â€” Statistical Analysis Foundation
 
 Phase 9.1 establishes the first controlled Advanced Analytics capability:
 descriptive statistical analysis over authoritative normalized soil observations.
@@ -2262,12 +2262,12 @@ available, `count` is `0` and the remaining statistical values are `null`.
 
 Each statistical parameter preserves its authoritative unit:
 
-* pH — pH
-* Nitrogen — kg/ha
-* Phosphorus — kg/ha
-* Potassium — kg/ha
-* Organic Carbon — %
-* Electrical Conductivity — dS/m
+* pH â€” pH
+* Nitrogen â€” kg/ha
+* Phosphorus â€” kg/ha
+* Potassium â€” kg/ha
+* Organic Carbon â€” %
+* Electrical Conductivity â€” dS/m
 
 Phase 9.1 introduces no:
 
@@ -2283,7 +2283,7 @@ Phase 9.1 introduces no:
 The statistical result is validated through the
 `statistical_analysis` result contract.
 
-#### Phase 9.1.1 — Authoritative Input Alignment
+#### Phase 9.1.1 â€” Authoritative Input Alignment
 
 The statistical analysis boundary is explicitly aligned with the
 authoritative soil-analysis boundary:
@@ -2316,7 +2316,7 @@ Validation status:
 
 **Phase 9.1.1 Status:** Complete
 
-### Phase 9.2 — Correlation Analysis
+### Phase 9.2 â€” Correlation Analysis
 
 Phase 9.2 establishes controlled correlation analysis as the second
 Advanced Analytics capability.
@@ -2365,7 +2365,7 @@ Phase 9.2 introduces no:
 * Agricultural risk scoring or modelling
 * Risk zoning
 
-#### Phase 9.2 — Authoritative Input Boundary
+#### Phase 9.2 â€” Authoritative Input Boundary
 
 The correlation analysis boundary is:
 
@@ -2407,34 +2407,195 @@ Validation status:
 
 ---
 
-## Phase 10 — Advanced Reporting & Decision Support
+## Phase 10 â€” Advanced Reporting & Agricultural Decision Support
 
-Reports evolve from soil reports into agricultural intelligence reports.
+Phase 10 extends reporting from soil-analysis outputs into integrated agricultural intelligence and evidence-based decision support.
 
-Possible sections:
+The phase brings together soil observations, laboratory-derived classifications, spatial analysis, remote-sensing evidence, crop suitability, crop condition interpretation, agricultural alerts and recommendations.
+
+The objective is to support agricultural decisions while preserving scientific traceability, transparent methods and explicit uncertainty.
+
+### 10.1 Agricultural Intelligence Reporting
+
+Reports should progressively integrate the following sections where the corresponding evidence and analytical capabilities are available:
 
 * Executive Summary
-* Study Area
+* Study Area and Data Coverage
 * Soil Condition
 * Nutrient Status
 * Spatial Variability
-* Interpolation
-* Fertility
+* Interpolation and Spatial Analysis
+* Soil Fertility
 * Historical Change
 * Vegetation Condition
 * Moisture Condition
 * Crop Suitability
+* Crop Condition
 * Agricultural Risk
+* Agricultural Alerts
+* Recommendations and Explanations
 * Integrated Findings
-* Maps
-* Charts
+* Maps and Charts
 * Statistics
-* Metadata
+* Evidence, Confidence and Limitations
+* Metadata and Methodology
 
-**Status:** Implemented / audited
+Reports must distinguish available observations and completed analyses from interpretations or capabilities that remain under development.
+
+### 10.2 Agricultural Decision Support
+
+Agricultural Decision Support integrates existing analytical services and progressively introduces evidence-based decision capabilities.
+
+#### 10.2.1 Crop Suitability
+
+The existing `cropSuitabilityService.js` evaluates broad crop suitability using classified soil properties.
+
+Current capabilities include:
+
+* Weighted suitability scoring using soil texture, soil reaction and salinity.
+* Crop suitability ranking.
+* Identification of positive and limiting soil factors.
+* Management considerations.
+* Soil-data completeness and assessment confidence.
+* Fertility context and limiting nutrient information.
+
+The current service contains profiles for ten crops and is integrated into the soil-analysis workflow.
+
+Implementation principles:
+
+* Reuse the existing crop suitability service rather than duplicating its scoring logic.
+* Keep suitability rules transparent and testable.
+* Distinguish suitability score from data completeness and confidence.
+* Treat missing factors as unknown rather than automatically unsuitable.
+* Do not present sample-level suitability as a spatial suitability map without a defensible spatial methodology.
+
+#### 10.2.2 Crop Condition
+
+Crop Condition interprets published remote-sensing evidence, including vegetation indices and temporal observations.
+
+The existing crop condition interpretation framework composes validated evidence from established remote-sensing contracts.
+
+Current implementation boundaries:
+
+* Spectral index calculations remain the responsibility of remote-sensing processing services.
+* Raster classification remains governed by the raster index classification contract.
+* Temporal change remains governed by the temporal change contract.
+* Crop-specific interpretation requires appropriate agricultural calibration.
+* Current interpretation status is `calibration_required`.
+* Index and temporal interpretations remain `context_dependent` where crop-specific context is unavailable.
+
+The system must not present an uncalibrated vegetation-index observation as a definitive crop-health diagnosis, yield estimate or irrigation requirement.
+
+Future development should introduce validated crop, growth-stage, seasonal and regional calibration where supporting reference data is available.
+
+#### 10.2.3 Agricultural Alerts
+
+Agricultural Alerts are a planned decision-support capability.
+
+Potential alert sources include:
+
+* Soil acidity or alkalinity.
+* Nutrient limitations.
+* Soil salinity.
+* Vegetation condition.
+* Significant temporal vegetation-index change.
+* Moisture-related evidence where validated.
+* Spatially identified agricultural risks.
+* Data-quality, coverage and evidence-availability limitations.
+
+Each alert must contain:
+
+* Alert category and severity.
+* Supporting observations and analytical evidence.
+* Triggering rule and rule version.
+* Relevant spatial and temporal context.
+* Confidence or evidence limitations.
+* Recommended follow-up or investigation, where justified.
+
+Alert severity must remain distinct from analytical confidence. Alert rules must be explicit, testable and version-controlled.
+
+No unified agricultural alert engine is considered implemented until its rules, evidence contracts and validation are established.
+
+#### 10.2.4 Recommendations and Explanations
+
+Existing soil-analysis and crop-suitability services provide initial recommendations and explanations based on soil factors.
+
+Future decision-support recommendations should progressively incorporate validated soil, crop, vegetation, temporal and spatial evidence.
+
+Recommendations must explain:
+
+* What condition or limitation was identified.
+* Which observations and analytical results support it.
+* Why the recommendation is relevant.
+* What assumptions or calibration apply.
+* What uncertainty or missing evidence remains.
+
+The system must not generate unsupported fertilizer application rates, irrigation schedules, yield predictions or crop-specific prescriptions.
+
+### 10.3 Evidence, Confidence and Scientific Traceability
+
+All decision-support outputs must retain a traceable relationship to their source evidence and analytical methods.
+
+The architecture distinguishes four levels:
+
+1. **Observation** â€” measured, imported or remotely sensed evidence.
+2. **Analysis** â€” validated calculations, classifications and spatial or temporal processing.
+3. **Interpretation** â€” contextual meaning derived from analytical evidence.
+4. **Recommendation** â€” an action or follow-up justified by the available evidence.
+
+Decision-support outputs should retain, where applicable:
+
+* Source observation and evidence references.
+* Processing method and analytical contract.
+* Thresholds, parameters and rule versions.
+* Spatial and temporal context.
+* Data completeness and confidence.
+* Calibration status.
+* Limitations and assumptions.
+
+Missing evidence must not be silently interpreted as a normal condition. Confidence must not be fabricated where it cannot be scientifically established.
+
+### 10.4 Implementation Principles
+
+* Preserve the architecture principle: Observation â†’ Analysis â†’ Intelligence.
+* Backend services remain the scientific and analytical authority; the frontend presents results.
+* Extend existing services and contracts before introducing parallel implementations.
+* Keep observations, classifications, interpretations and recommendations distinct.
+* Avoid duplicating existing crop suitability, remote-sensing or temporal-analysis logic.
+* Keep scientific thresholds and decision rules explicit and version-controlled.
+* Validate new outputs with automated tests and representative evidence.
+* Distinguish implemented functionality from planned capabilities in reports and the user interface.
+
+### 10.5 Implementation Roadmap
+
+1. Audit existing soil reporting, crop suitability and crop condition capabilities.
+2. Establish consistent evidence references and decision-support contracts.
+3. Extend existing crop suitability reporting without duplicating its analytical service.
+4. Establish crop-specific calibration requirements for condition interpretation.
+5. Design and validate agricultural alert rules.
+6. Introduce evidence-linked recommendations and explanations.
+7. Integrate decision-support outputs into the reporting and frontend workflows.
+8. Validate scientific traceability, confidence handling and data-quality limitations.
+
+### 10.6 Phase 10 Status
+
+| Capability | Status |
+|---|---|
+| Soil analysis reporting | Implemented / audited |
+| Crop suitability assessment | Implemented / integrated |
+| Crop suitability explanations | Implemented at soil-factor level |
+| Crop condition evidence interpretation | Implemented with calibration limitations |
+| Crop-specific condition calibration | Planned |
+| Unified agricultural alerts | Planned |
+| Evidence-linked recommendations | Partially implemented / planned extension |
+| Integrated agricultural intelligence reporting | Existing reporting foundation; extension planned |
+| Agricultural Decision Support interface | Placeholder present; implementation planned |
+
+**Overall status:** Partially implemented. Existing soil reporting, crop suitability and crop condition interpretation provide the foundation. Integrated agricultural alerts, calibrated crop-condition assessment and broader evidence-linked decision support remain planned.
+
 ---
 
-## Phase 11 — AgriNexus Workspace
+## Phase 11 â€” AgriNexus Workspace
 
 Only after the analytical architecture stabilizes:
 
@@ -2451,7 +2612,7 @@ Only after the analytical architecture stabilizes:
 **Status:** Implemented / audited
 ---
 
-## Phase 12 — Production Hardening
+## Phase 12 â€” Production Hardening
 
 Includes:
 
@@ -2706,20 +2867,20 @@ The final platform consists conceptually of five major layers.
 
 ```text
 +---------------------------------------------------+
-¦                 USER EXPERIENCE                   ¦
-¦       Map • Dashboard • Analysis • Reports        ¦
-+---------------------------------------------------¦
-¦             AGRICULTURAL INTELLIGENCE             ¦
-¦ Crop • Fertility • Risk • Suitability • Zoning   ¦
-+---------------------------------------------------¦
-¦                 SCIENTIFIC ENGINE                 ¦
-¦ Soil • Interpolation • Indices • Statistics      ¦
-+---------------------------------------------------¦
-¦                  SPATIAL ENGINE                   ¦
-¦ Query • Distance • Geometry • Raster • Zonal     ¦
-+---------------------------------------------------¦
-¦                    DATA LAYER                     ¦
-¦ Soil • Satellite • Boundaries • Crops • History  ¦
+Â¦                 USER EXPERIENCE                   Â¦
+Â¦       Map â€¢ Dashboard â€¢ Analysis â€¢ Reports        Â¦
++---------------------------------------------------Â¦
+Â¦             AGRICULTURAL INTELLIGENCE             Â¦
+Â¦ Crop â€¢ Fertility â€¢ Risk â€¢ Suitability â€¢ Zoning   Â¦
++---------------------------------------------------Â¦
+Â¦                 SCIENTIFIC ENGINE                 Â¦
+Â¦ Soil â€¢ Interpolation â€¢ Indices â€¢ Statistics      Â¦
++---------------------------------------------------Â¦
+Â¦                  SPATIAL ENGINE                   Â¦
+Â¦ Query â€¢ Distance â€¢ Geometry â€¢ Raster â€¢ Zonal     Â¦
++---------------------------------------------------Â¦
+Â¦                    DATA LAYER                     Â¦
+Â¦ Soil â€¢ Satellite â€¢ Boundaries â€¢ Crops â€¢ History  Â¦
 +---------------------------------------------------+
 ```
 
@@ -2729,7 +2890,7 @@ The final platform consists conceptually of five major layers.
 
 AgriNexus GIS should ultimately answer three levels of questions.
 
-## Level 1 — What is there?
+## Level 1 â€” What is there?
 
 **Observation**
 
@@ -2740,7 +2901,7 @@ Examples:
 * What is soil nitrogen?
 * Where are the samples?
 
-## Level 2 — What is happening?
+## Level 2 â€” What is happening?
 
 **Analysis**
 
@@ -2752,7 +2913,7 @@ Examples:
 * How has the soil changed?
 * Where are spatial patterns occurring?
 
-## Level 3 — What does it mean agriculturally?
+## Level 3 â€” What does it mean agriculturally?
 
 **Intelligence**
 
@@ -2831,7 +2992,7 @@ Established:
 * Migration principle
 * Phase 0 roadmap
 
-### Phase 7.3 — Suitability Spatialization Design
+### Phase 7.3 â€” Suitability Spatialization Design
 
 Phase 7.3 defines the architectural boundary for any future spatial
 representation of crop suitability.
@@ -2991,11 +3152,11 @@ zoning classifier, threshold, or scoring formula is introduced.
 
 The existing crop suitability implementation remains unchanged.
 
-**Status:** Phase 7.3 — Suitability spatialization design contract established
+**Status:** Phase 7.3 â€” Suitability spatialization design contract established
 
 ---
 
-### Phase 7.4 — Vegetation / Moisture / Risk Layer Availability Audit
+### Phase 7.4 â€” Vegetation / Moisture / Risk Layer Availability Audit
 
 Phase 7.4 audits the availability of authoritative vegetation, moisture,
 and risk spatial layers for agricultural zoning.
@@ -3073,11 +3234,11 @@ unchanged.
 No vegetation zoning, moisture zoning, or risk zoning implementation
 is introduced.
 
-**Status:** Phase 7.4 — Vegetation / moisture / risk layer availability audit established
+**Status:** Phase 7.4 â€” Vegetation / moisture / risk layer availability audit established
 
 ---
 
-### Phase 7.5 — Integrated Agricultural Zone Contract
+### Phase 7.5 â€” Integrated Agricultural Zone Contract
 
 Phase 7.5 defines the architectural contract required before multiple
 agricultural analytical layers can be combined into an integrated
@@ -3200,11 +3361,11 @@ No integrated agricultural zoning service, API, database schema,
 combination formula, classification threshold, weighting model, or
 spatial integration engine is introduced.
 
-**Status:** Phase 7.5 — Integrated agricultural zone contract established
+**Status:** Phase 7.5 â€” Integrated agricultural zone contract established
 
 ---
 
-### Phase 7.6 — Authoritative Zoning Implementation Boundary
+### Phase 7.6 â€” Authoritative Zoning Implementation Boundary
 
 Phase 7.6 verifies which Phase 7 agricultural zoning capabilities
 have an authoritative implementation and establishes the
@@ -3310,7 +3471,7 @@ zoning, risk zoning, or integrated agricultural zoning is implemented
 without the required authoritative scientific and architectural
 contract.
 
-**Status:** Phase 7.6 — Authoritative zoning implementation boundary established
+**Status:** Phase 7.6 â€” Authoritative zoning implementation boundary established
 
 ---
 
@@ -3321,7 +3482,7 @@ contract.
 Established:
 
 * Official product name: **AgriNexus GIS**
-* Descriptive name: **AgriNexus GIS — Integrated Agricultural Intelligence through GIS**
+* Descriptive name: **AgriNexus GIS â€” Integrated Agricultural Intelligence through GIS**
 * Domain terminology
 * Scientific naming distinction
 * Naming conventions
@@ -3342,29 +3503,29 @@ The major UI/workspace redesign remains deferred to **Phase 11**.
 
 The following rules apply throughout AgriNexus development.
 
-### Rule 1 — Do not rewrite working scientific functionality without architectural justification.
+### Rule 1 â€” Do not rewrite working scientific functionality without architectural justification.
 
-### Rule 2 — Scientific authority remains in the backend.
+### Rule 2 â€” Scientific authority remains in the backend.
 
-### Rule 3 — Frontend calculations must not become an independent scientific authority.
+### Rule 3 â€” Frontend calculations must not become an independent scientific authority.
 
-### Rule 4 — Existing working API contracts should not be broken merely for naming consistency.
+### Rule 4 â€” Existing working API contracts should not be broken merely for naming consistency.
 
-### Rule 5 — New architecture should be introduced incrementally.
+### Rule 5 â€” New architecture should be introduced incrementally.
 
-### Rule 6 — Scientific algorithms and classifications must be versioned.
+### Rule 6 â€” Scientific algorithms and classifications must be versioned.
 
-### Rule 7 — Every significant scientific module requires automated tests.
+### Rule 7 â€” Every significant scientific module requires automated tests.
 
-### Rule 8 — Architectural changes must be documented.
+### Rule 8 â€” Architectural changes must be documented.
 
-### Rule 9 — Completed phases require a Git checkpoint.
+### Rule 9 â€” Completed phases require a Git checkpoint.
 
-### Rule 10 — The final UI redesign is intentionally deferred until the analytical foundations are stable.
+### Rule 10 â€” The final UI redesign is intentionally deferred until the analytical foundations are stable.
 
-### Rule 11 — Existing `Soil Analysis GIS.md` remains the Soil Analysis GIS development document.
+### Rule 11 â€” Existing `Soil Analysis GIS.md` remains the Soil Analysis GIS development document.
 
-### Rule 12 — Remote-sensing and broader AgriNexus architecture are documented in this file.
+### Rule 12 â€” Remote-sensing and broader AgriNexus architecture are documented in this file.
 
 ---
 
@@ -4754,7 +4915,7 @@ No existing implementation or historical dataset was modified by this phase.
 
 The broader Phase 6 remains **Partially implemented / audited** because validated calibration datasets, calibrated crop-condition intelligence, moisture suitability, vegetation-condition analysis, historical performance integration, and other agricultural-context-driven models remain outside the current implementation.
 
-### Phase 7.7 — Fertility Zoning Validation & Test Coverage
+### Phase 7.7 â€” Fertility Zoning Validation & Test Coverage
 
 **Date:** 2026-09-27
 
@@ -4812,7 +4973,7 @@ The backend remains the scientific authority for fertility zoning. Frontend comp
 
 **Status:** Implemented / validated
 
-Phase 7.7 establishes dedicated automated validation coverage for the existing fertility zoning implementation while preserving the scientific architecture and implementation boundaries established in Phases 7.1–7.6.
+Phase 7.7 establishes dedicated automated validation coverage for the existing fertility zoning implementation while preserving the scientific architecture and implementation boundaries established in Phases 7.1â€“7.6.
 
 ### Phase 8.1  Integrated Agricultural Intelligence Contract Discovery
 
@@ -5174,14 +5335,14 @@ Phase 8.5 established the orchestration boundary for future Integrated Agricultu
 
 The existing authoritative domain entry points are:
 
-* Soil Intelligence — `analyzeSample()`
-* Spatial Intelligence — `getSpatialAnalysis()` / `prepareSpatialAnalysis()`
-* Crop Suitability — `generateCropRecommendations()`
-* Fertility Zoning — `prepareFertilityZoning()`
-* Temporal Observation — `processTemporalObservationWorkflow()`
-* Temporal Composition — `processTemporalCompositionWorkflow()`
-* Temporal Analysis — `processTemporalAnalysisWorkflow()`
-* Historical Context — `getHistoricalContext()`
+* Soil Intelligence â€” `analyzeSample()`
+* Spatial Intelligence â€” `getSpatialAnalysis()` / `prepareSpatialAnalysis()`
+* Crop Suitability â€” `generateCropRecommendations()`
+* Fertility Zoning â€” `prepareFertilityZoning()`
+* Temporal Observation â€” `processTemporalObservationWorkflow()`
+* Temporal Composition â€” `processTemporalCompositionWorkflow()`
+* Temporal Analysis â€” `processTemporalAnalysisWorkflow()`
+* Historical Context â€” `getHistoricalContext()`
 
 The future Integrated Agricultural Intelligence workflow shall act as an orchestration boundary over these existing domain authorities.
 
@@ -6165,3 +6326,93 @@ No new cross-domain scientific logic is introduced.
 - No cross-domain scoring, ranking, weighting, aggregation, or new scientific calculation introduced.
 - Phase 8.16 is not defined by the current architecture and therefore is not implemented.
 
+
+
+## Remote Sensing CRS / Spatial Reference Findings
+
+### Status
+CRS handling has been traced through the Sentinel-2  raster  GeoTIFF pipeline.
+
+### Confirmed Findings
+
+1. The Sentinel-2 JP2 window decoder currently returns pixel/window information only:
+   - inputPath
+   - window
+   - dataType
+   - bitsPerSample
+   - samples
+
+   It does not derive or return CRS, projection, origin, resolution, boundingBox, or geotransform metadata.
+
+2. `sentinel2AcquisitionService.js` currently returns:
+   - sceneId
+   - acquisitionDate
+   - Red B04 JP2 path
+   - NIR B08 JP2 path
+
+   Spatial reference metadata is not currently propagated from the Sentinel-2 catalogue item.
+
+3. `copernicusDataSpaceAdapter.js` returns the raw STAC catalogue response. The selected STAC item therefore remains available upstream, including its properties/assets and potential spatial metadata.
+
+4. `sentinel2RadiometricPreparationService.js` accepts `spatialReference` as an input and passes it through. It does not construct, calculate, reproject, or otherwise derive the spatial reference.
+
+5. `multiSourceRasterNormalizationService.js` preserves the reference raster spatial reference through:
+   `normalizeSpatialReference(reference)`.
+
+6. The raster index processing pipeline preserves `raster.spatialReference` into the continuous and classification output rasters.
+
+7. `sentinel2PreparedRasterWriterService.js` writes GeoTIFF spatial metadata when supplied, including:
+   - ModelPixelScale
+   - ModelTiepoint
+   - GeoKeyDirectory
+   - GeoDoubleParams
+   - GeoAsciiParams
+
+8. The GeoTIFF output/reader tests confirm that spatial reference metadata can round-trip correctly. The synthetic regression fixture uses:
+   `GeographicTypeGeoKey = 4326`.
+
+9. The existing synthetic GeoTIFF test does NOT establish that Sentinel-2 production output is EPSG:4326.
+
+10. No production Sentinel-2 raster output TIFF is currently available in:
+    `data/remote-sensing/outputs`
+
+    Therefore the actual production CRS of the current Sentinel-2 output cannot yet be verified.
+
+### Architectural Decision
+
+The frontend Remote Sensing renderer MUST NOT assume WGS84 / EPSG:4326 and MUST NOT reconstruct Sentinel-2 CRS information heuristically.
+
+The authoritative spatial reference must originate at the Sentinel-2 acquisition/preparation boundary and be preserved through the existing raster contracts and GeoTIFF writer.
+
+The intended rendering chain is:
+
+Sentinel-2 source metadata
+        |
+        v
+authoritative spatial reference
+        |
+        v
+prepared raster
+        |
+        v
+normalized raster
+        |
+        v
+spectral index raster
+        |
+        v
+GeoTIFF output
+        |
+        v
+browser GeoTIFF reader
+        |
+        v
+Leaflet visualization
+
+The frontend remains presentation-only and must consume the GeoTIFF spatial reference rather than independently defining scientific or CRS metadata.
+
+### Current Gap
+
+The remaining implementation gap is to establish how Sentinel-2 product/tile georeferencing is obtained from the Copernicus source and propagated into `spatialReference` before raster processing.
+
+No frontend CRS workaround should be implemented until this acquisition-side contract is resolved.
