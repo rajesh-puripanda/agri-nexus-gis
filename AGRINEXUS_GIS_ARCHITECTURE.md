@@ -2532,6 +2532,41 @@ Recommendations must explain:
 
 The system must not generate unsupported fertilizer application rates, irrigation schedules, yield predictions or crop-specific prescriptions.
 
+#### 10.2.5 Agricultural Decision Support Dashboard
+
+The Agricultural Decision Support dashboard is implemented within the existing Crop Intelligence frontend workspace.
+
+It presents available analytical evidence through a unified interface without introducing a separate scientific calculation engine.
+
+Current capabilities include:
+
+* Soil laboratory evidence from the selected soil-analysis report.
+* Existing crop-suitability assessment, including crop ranking, scores, available factors, completeness and confidence.
+* Crop-condition interpretation derived from the selected Sentinel-2 observation.
+* Evidence status, interpretation summaries and calibration limitations.
+* Explicit evidence limitations distinguishing point-based soil assessments from raster-based remote-sensing observations.
+
+The dashboard consumes existing application results and preserves the authority of their respective backend services and scientific contracts.
+
+Evidence lifecycle:
+
+* Soil evidence is updated when a soil report is selected or refreshed.
+* Soil evidence and associated suitability presentation are cleared when the soil selection is cleared.
+* Crop-condition evidence is updated after successful interpretation of the selected Sentinel-2 observation.
+* Crop-condition evidence is invalidated when the selected observation changes.
+* Soil and satellite evidence contexts remain independent; changing one does not unnecessarily clear the other.
+* Stale crop-interpretation responses must not replace evidence belonging to a newer observation.
+
+Scientific and implementation boundaries:
+
+* The dashboard presents existing analytical results; it does not recalculate soil suitability or remote-sensing indices.
+* Sample-level crop suitability is not represented as a continuous spatial suitability map.
+* Remote-sensing observations remain evidence rather than definitive crop-health diagnoses.
+* Crop-specific condition interpretation remains subject to validated agricultural calibration.
+* Agricultural alerts and integrated recommendations are displayed as not established until their underlying analytical rules and evidence are implemented.
+
+**Status:** Implemented and functionally verified.
+
 ### 10.3 Evidence, Confidence and Scientific Traceability
 
 All decision-support outputs must retain a traceable relationship to their source evidence and analytical methods.
@@ -2568,14 +2603,22 @@ Missing evidence must not be silently interpreted as a normal condition. Confide
 
 ### 10.5 Implementation Roadmap
 
+Completed foundations:
+
 1. Audit existing soil reporting, crop suitability and crop condition capabilities.
-2. Establish consistent evidence references and decision-support contracts.
-3. Extend existing crop suitability reporting without duplicating its analytical service.
-4. Establish crop-specific calibration requirements for condition interpretation.
-5. Design and validate agricultural alert rules.
-6. Introduce evidence-linked recommendations and explanations.
-7. Integrate decision-support outputs into the reporting and frontend workflows.
-8. Validate scientific traceability, confidence handling and data-quality limitations.
+2. Establish and verify the existing crop-condition evidence, interpretation and calibration contracts.
+3. Integrate existing crop suitability results into the soil-analysis workflow.
+4. Implement the Agricultural Decision Support evidence dashboard using existing analytical results.
+5. Validate evidence presentation, independent context lifecycles and scientific limitations.
+
+Remaining development:
+
+1. Establish additional cross-domain evidence references and decision-support contracts where justified.
+2. Design and validate agricultural alert rules and their supporting evidence.
+3. Introduce validated crop-specific calibration when suitable reference data becomes available.
+4. Develop evidence-linked recommendations and explanations beyond existing soil-factor guidance.
+5. Extend integrated agricultural intelligence reporting.
+6. Continue validating scientific traceability, confidence handling and data-quality limitations.
 
 ### 10.6 Phase 10 Status
 
@@ -2585,16 +2628,18 @@ Missing evidence must not be silently interpreted as a normal condition. Confide
 | Crop suitability assessment | Implemented / integrated |
 | Crop suitability explanations | Implemented at soil-factor level |
 | Crop condition evidence interpretation | Implemented with calibration limitations |
+| Agricultural Decision Support evidence dashboard | Implemented / functionally verified |
+| Soil and crop suitability evidence presentation | Implemented |
+| Crop-condition evidence presentation | Implemented with calibration limitations |
+| Independent soil and satellite evidence lifecycle | Implemented / functionally verified |
 | Crop-specific condition calibration | Planned |
 | Unified agricultural alerts | Planned |
-| Evidence-linked recommendations | Partially implemented / planned extension |
+| Integrated evidence-linked recommendations | Planned extension |
 | Integrated agricultural intelligence reporting | Existing reporting foundation; extension planned |
-| Agricultural Decision Support interface | Placeholder present; implementation planned |
 
-**Overall status:** Partially implemented. Existing soil reporting, crop suitability and crop condition interpretation provide the foundation. Integrated agricultural alerts, calibrated crop-condition assessment and broader evidence-linked decision support remain planned.
+**Overall status:** Partially implemented. Existing soil reporting, crop suitability, crop condition interpretation and the Agricultural Decision Support evidence dashboard are implemented. Validated crop-specific calibration, unified agricultural alerts, integrated recommendations and broader agricultural intelligence reporting remain future development.
 
 ---
-
 ## Phase 11 — AgriNexus Workspace
 
 Only after the analytical architecture stabilizes:

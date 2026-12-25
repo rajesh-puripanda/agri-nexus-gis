@@ -88,91 +88,440 @@
   let decisionSupportSoilContext = null;
   let decisionSupportCropContext = null;
 
-  function renderAgriculturalDecisionSupport() {
-    const container = document.getElementById(
-      "agriculturalDecisionSupportContent"
+function renderAgriculturalDecisionSupport() {
+  const container = document.getElementById(
+    "agriculturalDecisionSupportContent"
+  );
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (text !== undefined && text !== null) {
+      element.textContent = String(text);
+    }
+
+    return element;
+  }
+
+  function addCard(title, subtitle) {
+    const card = createElement("section", "ads-card");
+    card.appendChild(createElement("h4", "ads-card-title", title));
+
+    if (subtitle) {
+      card.appendChild(
+        createElement("p", "ads-card-subtitle", subtitle)
+      );
+    }
+
+    container.appendChild(card);
+    return card;
+  }
+
+  function addMetric(parent, label, value) {
+    const metric = createElement("div", "ads-metric");
+    metric.appendChild(createElement("span", "ads-metric-label", label));
+    metric.appendChild(
+      createElement(
+        "strong",
+        "ads-metric-value",
+        value === undefined || value === null || value === ""
+          ? "Unavailable"
+          : value
+      )
+    );
+    parent.appendChild(metric);
+  }
+
+  function addText(parent, label, value) {
+    const item = createElement("p", "ads-evidence-item");
+    item.appendChild(createElement("strong", "", `${label}: `));
+    item.appendChild(
+      document.createTextNode(
+        value === undefined || value === null || value === ""
+          ? "Unavailable"
+          : String(value)
+      )
+    );
+    parent.appendChild(item);
+  }
+
+  function addList(parent, title, values) {
+    if (!Array.isArray(values) || values.length === 0) return;
+
+    parent.appendChild(createElement("h5", "ads-list-title", title));
+
+    const list = createElement("ul", "ads-evidence-list");
+
+    values.forEach((value) => {
+      list.appendChild(
+        createElement("li", "", value)
+      );
+    });
+
+    parent.appendChild(list);
+  }
+
+  // ----------------------------------------------------------
+  // CAPABILITY OVERVIEW
+  // ----------------------------------------------------------
+
+  const overview = addCard(
+    "Decision Support Overview",
+    "Current capabilities based on available analytical evidence."
+  );
+
+  const capabilityGrid = createElement("div", "ads-capability-grid");
+
+  const capabilities = [
+    {
+      title: "Soil Evidence",
+      status: decisionSupportSoilContext
+        ? "Available"
+        : "Awaiting sample",
+      available: Boolean(decisionSupportSoilContext),
+    },
+    {
+      title: "Crop Suitability",
+      status: decisionSupportSoilContext?.report?.cropSuitability
+        ? "Sample-level assessment"
+        : "Awaiting soil report",
+      available: Boolean(
+        decisionSupportSoilContext?.report?.cropSuitability
+      ),
+    },
+    {
+      title: "Crop Condition",
+      status: decisionSupportCropContext
+        ? "Satellite evidence available"
+        : "Awaiting observation",
+      available: Boolean(decisionSupportCropContext),
+    },
+    {
+      title: "Agricultural Alerts",
+      status: "Not established",
+      available: false,
+    },
+    {
+      title: "Integrated Recommendations",
+      status: "Not established",
+      available: false,
+    },
+  ];
+
+  capabilities.forEach((capability) => {
+    const item = createElement("div", "ads-capability");
+    item.appendChild(
+      createElement("strong", "ads-capability-title", capability.title)
+    );
+    item.appendChild(
+      createElement(
+        "span",
+        capability.available
+          ? "ads-status ads-status-available"
+          : "ads-status",
+        capability.status
+      )
+    );
+    capabilityGrid.appendChild(item);
+  });
+
+  overview.appendChild(capabilityGrid);
+
+  // ----------------------------------------------------------
+  // SOIL EVIDENCE
+  // ----------------------------------------------------------
+
+  if (decisionSupportSoilContext) {
+    const { sampleId, report } = decisionSupportSoilContext;
+    const sample = report.sample || {};
+    const laboratory = report.laboratoryResults || {};
+
+    const soilCard = addCard(
+      "Soil Laboratory Evidence",
+      `Selected sample: ${sample.sample_code || sampleId}`
     );
 
-    if (!container) return;
+    const sampleMetadata = createElement("div", "ads-metric-grid");
 
-    container.replaceChildren();
+    addMetric(sampleMetadata, "Sample ID", sampleId);
+    addMetric(sampleMetadata, "Sample date", sample.sample_date);
+    addMetric(sampleMetadata, "Soil texture", sample.soil_texture);
 
-    function addSection(title, value) {
-      const section = document.createElement("section");
-      const heading = document.createElement("h4");
-      heading.textContent = title;
-      section.appendChild(heading);
+    soilCard.appendChild(sampleMetadata);
 
-      const details = document.createElement("pre");
-      details.textContent =
-        value == null
-          ? "No evidence available."
-          : JSON.stringify(value, null, 2);
+    const results = createElement("div", "ads-metric-grid");
 
-      section.appendChild(details);
-      container.appendChild(section);
-    }
+    const labLabels = {
+      ph: "pH",
+      nitrogen: "Nitrogen",
+      phosphorus: "Phosphorus",
+      potassium: "Potassium",
+      organicCarbon: "Organic Carbon",
+      electricalConductivity: "Electrical Conductivity",
+    };
 
-    if (!decisionSupportSoilContext &&
-        !decisionSupportCropContext) {
-      const message = document.createElement("p");
-      message.className = "analysis-empty-state";
-      message.textContent =
-        "Select a soil sample or generate Crop Condition Evidence to begin.";
-      container.appendChild(message);
-      return;
-    }
+    Object.entries(labLabels).forEach(([key, label]) => {
+      addMetric(results, label, laboratory[key]);
+    });
 
-    if (decisionSupportSoilContext) {
-      const { sampleId, report } = decisionSupportSoilContext;
+    soilCard.appendChild(results);
 
-      addSection(
-        `Soil Evidence — Sample ${sampleId}`,
-        {
-          sample: report.sample,
-          laboratoryResults: report.laboratoryResults,
-          interpretation: report.interpretation,
-        }
-      );
-
-      addSection(
-        "Sample-level Crop Suitability",
-        report.cropSuitability
-      );
-
-      addSection(
-        "Soil Management Evidence",
-        report.managementPlan
+    if (report.interpretation) {
+      addText(
+        soilCard,
+        "Soil interpretation",
+        "Available in the existing soil analysis report."
       );
     }
 
-    if (decisionSupportCropContext) {
-      const { sceneId, observationDate, interpretation } =
-        decisionSupportCropContext;
-
-      addSection(
-        `Crop Condition Evidence — NDVI — ${observationDate}`,
-        {
-          sceneId,
-          observationDate,
-          overallInterpretation: interpretation.overallInterpretation,
-          indexInterpretations: interpretation.indexInterpretations,
-          calibrationStatus: "not_calibrated",
-          limitation:
-            "Evidence only. This is not a crop diagnosis. Crop-specific calibration is required.",
-        }
+    if (report.managementPlan) {
+      addText(
+        soilCard,
+        "Soil management evidence",
+        "Available in the existing sample-level management report."
       );
     }
-
-    const limitation = document.createElement("p");
-    limitation.className = "analysis-empty-state";
-    limitation.textContent =
-      "Soil laboratory observations represent individual sampling locations. " +
-      "Sentinel-2 observations represent raster coverage. " +
-      "These evidence sources have different spatial scopes and are not interchangeable.";
-
-    container.appendChild(limitation);
   }
+
+  // ----------------------------------------------------------
+  // SAMPLE-LEVEL CROP SUITABILITY
+  // ----------------------------------------------------------
+
+  const suitability =
+    decisionSupportSoilContext?.report?.cropSuitability;
+
+  if (suitability) {
+    const scoring = suitability.scoring || {};
+    const completeness = scoring.dataCompleteness || {};
+    const crops = Array.isArray(suitability.crops)
+      ? suitability.crops
+      : [];
+
+    const suitabilityCard = addCard(
+      "Crop Suitability",
+      "Soil-based assessment for the selected sampling location. " +
+        "This is not a continuous suitability map."
+    );
+
+    const quality = createElement("div", "ads-metric-grid");
+
+    addMetric(
+      quality,
+      "Assessment confidence",
+      scoring.assessmentConfidence || completeness.confidence
+    );
+
+    addMetric(
+      quality,
+      "Data completeness",
+      completeness.percentage !== undefined
+        ? `${completeness.percentage}%`
+        : null
+    );
+
+    addMetric(
+      quality,
+      "Available factors",
+      completeness.availableFactors != null &&
+        completeness.totalFactors != null
+        ? `${completeness.availableFactors} / ${completeness.totalFactors}`
+        : null
+    );
+
+    suitabilityCard.appendChild(quality);
+
+    if (crops.length > 0) {
+      suitabilityCard.appendChild(
+        createElement("h5", "ads-list-title", "Highest-ranked crops")
+      );
+
+      const list = createElement("div", "ads-crop-list");
+
+      crops.slice(0, 3).forEach((crop) => {
+        const item = createElement("div", "ads-crop-item");
+
+        item.appendChild(
+          createElement(
+            "strong",
+            "ads-crop-name",
+            `${crop.rank ?? "-"} · ${crop.crop || "Unknown"}`
+          )
+        );
+
+        item.appendChild(
+          createElement(
+            "span",
+            "ads-crop-score",
+            `${crop.score ?? "Unavailable"} / 100`
+          )
+        );
+
+        item.appendChild(
+          createElement(
+            "span",
+            "ads-crop-category",
+            `${crop.category || "Category unavailable"} · ${
+              crop.suitability || "Suitability unavailable"
+            }`
+          )
+        );
+
+        list.appendChild(item);
+      });
+
+      suitabilityCard.appendChild(list);
+    } else {
+      addText(
+        suitabilityCard,
+        "Assessment",
+        "No crop suitability results are available."
+      );
+    }
+
+    addText(
+      suitabilityCard,
+      "Scoring method",
+      scoring.method || "Unavailable"
+    );
+
+    addText(
+      suitabilityCard,
+      "Assessment interpretation",
+      scoring.interpretation ||
+        "Missing factors are not automatically treated as unsuitable."
+    );
+  }
+
+  // ----------------------------------------------------------
+  // CROP CONDITION EVIDENCE
+  // ----------------------------------------------------------
+
+  if (decisionSupportCropContext) {
+    const { sceneId, observationDate, interpretation } =
+      decisionSupportCropContext;
+
+    const interpretationData = interpretation || {};
+    const overall = interpretationData.overallInterpretation || {};
+
+    const conditionCard = addCard(
+      "Crop Condition Evidence",
+      "Sentinel-2 remote-sensing observations"
+    );
+
+    addMetric(conditionCard, "Observation date", observationDate);
+    addMetric(conditionCard, "Scene", sceneId);
+
+    addMetric(
+      conditionCard,
+      "Interpretation status",
+      overall.interpretationStatus
+    );
+
+    addText(
+      conditionCard,
+      "Evidence summary",
+      overall.summary
+    );
+
+    const indexItems = Array.isArray(interpretationData.indexInterpretations)
+      ? interpretationData.indexInterpretations
+      : [];
+
+    if (indexItems.length > 0) {
+      conditionCard.appendChild(
+        createElement("h5", "ads-list-title", "Index observations")
+      );
+
+      indexItems.forEach((item) => {
+        const evidence = createElement("div", "ads-evidence-block");
+
+        addText(evidence, "Index", item.indexCode);
+        addText(evidence, "Evidence", item.evidenceSummary);
+        addText(
+          evidence,
+          "Status",
+          item.interpretationStatus
+        );
+
+        conditionCard.appendChild(evidence);
+      });
+    }
+
+    const temporalItems = Array.isArray(
+      interpretationData.temporalInterpretations
+    )
+      ? interpretationData.temporalInterpretations
+      : [];
+
+    if (temporalItems.length > 0) {
+      conditionCard.appendChild(
+        createElement("h5", "ads-list-title", "Temporal evidence")
+      );
+
+      temporalItems.forEach((item) => {
+        const evidence = createElement("div", "ads-evidence-block");
+
+        addText(
+          evidence,
+          "Comparison",
+          `${item.startDate || "-"} to ${item.endDate || "-"}`
+        );
+
+        addText(evidence, "Index", item.indexCode);
+        addText(evidence, "Direction", item.direction);
+        addText(evidence, "Magnitude", item.changeMagnitude);
+        addText(evidence, "Status", item.interpretationStatus);
+
+        conditionCard.appendChild(evidence);
+      });
+    }
+
+    addText(
+      conditionCard,
+      "Calibration",
+      "Crop-specific calibration required."
+    );
+
+    addText(
+      conditionCard,
+      "Interpretation limitation",
+      "Remote-sensing evidence is not a confirmed crop-health diagnosis."
+    );
+  }
+
+  // ----------------------------------------------------------
+  // EVIDENCE LIMITATIONS
+  // ----------------------------------------------------------
+
+  const limitations = addCard(
+    "Evidence Scope and Limitations",
+    "Interpret results within their actual spatial and analytical context."
+  );
+
+  addList(limitations, "Important distinctions", [
+    "Soil laboratory observations represent individual sampling locations.",
+    "Sentinel-2 observations represent raster coverage.",
+    "Point-based soil suitability does not establish field-wide suitability.",
+    "Crop condition interpretation requires crop-specific calibration.",
+    "No automated agricultural alert or integrated recommendation system is established by this dashboard.",
+  ]);
+
+  if (!decisionSupportSoilContext && !decisionSupportCropContext) {
+    const empty = createElement(
+      "p",
+      "analysis-empty-state",
+      "Select a soil sample or generate Crop Condition Evidence to populate this dashboard."
+    );
+
+    container.insertBefore(empty, overview);
+  }
+}
+
 
   function getSentinel2SpatialContext() {
     const map =
@@ -763,7 +1112,7 @@ observationCount:
           Number(temporalOpacity.value) / 100
         );
       });
-    }  
+    }
   }
   function clearSentinel2ObservationSelection() {
     sentinel2ObservationContext.selectedSceneId =
@@ -1272,7 +1621,7 @@ observationCount:
             Array.isArray(observation.scenes)
               ? observation.scenes
               : [],
-        );  
+        );
       renderTemporalObservationOptions();
       const observationDates =
         groupedObservations
@@ -5011,7 +5360,7 @@ observationCount:
       hideRemoteSensingProgress();
     }
   }
-  
+
   async function renderCropNdviTemporalChange(product) {
     const sequence = ++cropNdviTemporalChangeRenderSequence;
 
@@ -5472,7 +5821,7 @@ observationCount:
         "click",
         generateTemporalCropComparison
       );
-    }    
+    }
 
     function selectAnalysisTab(showFrequency) {
       if (
