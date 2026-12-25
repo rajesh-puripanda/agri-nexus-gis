@@ -1,4 +1,4 @@
-# AgriNexus GIS
+﻿# AgriNexus GIS
 
 ## Master Architecture & Development Guide
 
@@ -2633,11 +2633,11 @@ Remaining development:
 | Crop-condition evidence presentation | Implemented with calibration limitations |
 | Independent soil and satellite evidence lifecycle | Implemented / functionally verified |
 | Crop-specific condition calibration | Planned |
-| Unified agricultural alerts | Planned |
+| Evidence-linked soil agricultural alerts | Implemented / tested |
 | Integrated evidence-linked recommendations | Planned extension |
 | Integrated agricultural intelligence reporting | Existing reporting foundation; extension planned |
 
-**Overall status:** Partially implemented. Existing soil reporting, crop suitability, crop condition interpretation and the Agricultural Decision Support evidence dashboard are implemented. Validated crop-specific calibration, unified agricultural alerts, integrated recommendations and broader agricultural intelligence reporting remain future development.
+**Overall status:** Partially implemented. Existing soil reporting, crop suitability, crop condition interpretation, the Agricultural Decision Support evidence dashboard and evidence-linked soil alerts are implemented. Validated crop-specific calibration, unified multi-source alerts, integrated recommendations and broader agricultural intelligence reporting remain future development.
 
 ---
 ## Phase 11 — AgriNexus Workspace

@@ -54,6 +54,12 @@ const historicalContextService =
 const aggregationService =
   require("../../services/reports/analyticalReportAggregationService");
 
+const soilAnalysisService =
+  require("../../services/soilAnalysisService");
+
+const agriculturalAlertService =
+  require("../../services/cropIntelligence/agriculturalAlertService");
+
 // ============================================================
 // SAMPLE FIXTURES
 // ============================================================
@@ -198,10 +204,7 @@ function createThematicReport(sample) {
         sample.electrical_conductivity,
     },
 
-    analysis: {
-      standard: "soil_standard",
-      version: "1.0",
-    },
+    analysis: soilAnalysisService.analyzeSample(sample),
 
     interpretation: {},
     cropSuitability: {},
@@ -2707,3 +2710,63 @@ test(
   },
 );
 
+test("generates agricultural alerts from thematic analysis", async () => {
+  const restores = createRestoreStack();
+
+  try {
+    stubCoreServices(restores);
+
+    const report =
+      await aggregationService.buildIntegratedAnalyticalGISReport({});
+
+    const section = report.sections.agriculturalAlerts;
+
+    assert.equal(section.status, "available");
+    assert.ok(section.data);
+    assert.equal(section.data.count, section.data.alerts.length);
+
+    for (const alert of section.data.alerts) {
+      assert.ok(alert.evidence.sampleId);
+      assert.ok(alert.evidence.classification);
+      assert.ok(alert.evidence.ruleVersion);
+    }
+  } finally {
+    restores.restore();
+  }
+});
+
+test("agricultural alert failure does not affect report status or errors", async () => {
+  const restores = createRestoreStack();
+
+  try {
+    stubCoreServices(restores);
+
+    restores.add(
+      agriculturalAlertService,
+      "generateAgriculturalAlerts",
+      () => {
+        throw new Error("Alert generation failed");
+      },
+    );
+
+    const report =
+      await aggregationService.buildIntegratedAnalyticalGISReport({});
+
+    assert.equal(report.sections.agriculturalAlerts.status, "error");
+    assert.ok(
+      !report.errors.some(
+        (error) => error.section === "agriculturalAlerts",
+      ),
+    );
+    assert.ok(
+      report.warnings.some(
+        (warning) =>
+          warning.section === "agriculturalAlerts" &&
+          warning.code === "AGRICULTURAL_ALERTS_UNAVAILABLE",
+      ),
+    );
+    assert.notEqual(report.status, "error");
+  } finally {
+    restores.restore();
+  }
+});

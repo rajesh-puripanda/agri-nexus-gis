@@ -46,6 +46,7 @@ const interpolationService = require("../interpolationService");
 const fertilityZoningService = require("../fertilityZoningService");
 const historicalContextService = require("../historicalContextService");
 const agriculturalRiskIntegrationService = require("../agriculturalRiskIntegrationService");
+const agriculturalAlertService = require("../cropIntelligence/agriculturalAlertService");
 
 // ============================================================
 // CONSTANTS
@@ -187,6 +188,7 @@ function createEmptyReport() {
       fertilityZoning: createSection("not_requested"),
       historicalComparison: createSection("not_requested"),
       agriculturalRisk: createSection("not_requested"),
+      agriculturalAlerts: createSection("unavailable"),
       overallSummary: createSection("unavailable"),
     },
 
@@ -1144,6 +1146,7 @@ function collectSectionErrors(report) {
     section,
   ] of Object.entries(report.sections)) {
     if (
+      sectionName !== "agriculturalAlerts" &&
       section.status === "error" &&
       section.error
     ) {
@@ -1154,6 +1157,7 @@ function collectSectionErrors(report) {
     }
 
     if (
+      sectionName !== "agriculturalAlerts" &&
       section.status === "unavailable"
     ) {
       report.warnings.push({
@@ -1165,8 +1169,19 @@ function collectSectionErrors(report) {
       });
     }
   }
-}
+  const alertSection = report.sections.agriculturalAlerts;
 
+  if (
+    alertSection &&
+    (alertSection.status === "error" || alertSection.status === "unavailable")
+  ) {
+    report.warnings.push({
+      section: "agriculturalAlerts",
+      code: "AGRICULTURAL_ALERTS_UNAVAILABLE",
+      message: "Agricultural alerts could not be generated.",
+    });
+  }
+}
 // ============================================================
 // ROOT REPORT STATUS
 // ============================================================
@@ -1328,6 +1343,25 @@ async function buildIntegratedAnalyticalGISReport(
       );
 
     // --------------------------------------------------------
+    // Agricultural alerts use existing thematic classifications.
+    try {
+      const thematicSection = report.sections.thematicAnalysis;
+
+      if (thematicSection.status === "available" && thematicSection.data) {
+        report.sections.agriculturalAlerts = createSection(
+          "available",
+          agriculturalAlertService.generateAgriculturalAlerts(thematicSection.data),
+        );
+      } else {
+        report.sections.agriculturalAlerts = createSection("unavailable");
+      }
+    } catch (error) {
+      report.sections.agriculturalAlerts = createSection(
+        "error",
+        null,
+        normalizeError(error, "agricultural_alerts"),
+      );
+    }
     // 6. Spatial analysis.
     // --------------------------------------------------------
 
