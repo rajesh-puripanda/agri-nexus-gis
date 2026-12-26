@@ -2488,7 +2488,36 @@ The system must not present an uncalibrated vegetation-index observation as a de
 
 Future development should introduce validated crop, growth-stage, seasonal and regional calibration where supporting reference data is available.
 
-#### 10.2.3 Agricultural Alerts
+#### 10.2.3 Agricultural Risk Assessment
+
+The evidence-based Agricultural Risk Assessment identifies soil constraints from authoritative soil-analysis results.
+
+Implementation:
+
+* `agriculturalRiskAssessmentService.js` evaluates six existing soil-analysis parameters: pH, nitrogen, phosphorus, potassium, organic carbon and electrical conductivity.
+* `agriculturalRiskAssessmentIntegrationService.js` obtains authoritative analysis through the existing `soilAnalysisService.analyzeSample()` workflow and assesses repository observations or an explicitly supplied sample selection.
+* Findings use existing authoritative classifications and preserve measured values, units and classification labels. Scientific thresholds are not duplicated.
+* Identified constraints include soil acidity or alkalinity, low nutrient classifications, low organic carbon and the three saline classifications: Very slightly saline, Moderately saline and Strongly saline.
+* Recognized non-constraint classifications do not generate constraint findings.
+* Missing measurements are explicitly represented as unavailable rather than interpreted as evidence of no risk.
+* Findings are aggregated by constraint category and retain their observation references.
+
+Scientific boundaries:
+
+* The assessment uses classification evidence; it does not calculate a composite or weighted risk score, severity ranking or confidence value.
+* Findings identify soil constraints, not confirmed crop damage, yield effects or crop-health diagnoses.
+* The assessment does not prescribe fertilizer rates, irrigation schedules or crop-management actions.
+* Electrical-conductivity interpretation depends on the extraction method and soil-to-water ratio. Available method provenance should be retained when interpreting results.
+* Assessment output must preserve the distinction between an observed constraint and unavailable evidence.
+
+Reporting integration:
+
+* The `agriculturalRiskAssessment` report section assesses the report's selected soil samples without performing a second repository read.
+* Assessment errors are isolated to this section and contribute to partial report status without suppressing other available report sections.
+
+This evidence-based assessment remains separate from the legacy `agriculturalRisk` weighted-index section. The legacy calculation requires explicit dimensionless caller-provided risk inputs and remains unchanged and independently controlled.
+
+#### 10.2.4 Agricultural Alerts
 
 Agricultural Alerts are a planned decision-support capability.
 
@@ -2516,7 +2545,7 @@ Alert severity must remain distinct from analytical confidence. Alert rules must
 
 No unified agricultural alert engine is considered implemented until its rules, evidence contracts and validation are established.
 
-#### 10.2.4 Recommendations and Explanations
+#### 10.2.5 Recommendations and Explanations
 
 Existing soil-analysis and crop-suitability services provide initial recommendations and explanations based on soil factors.
 
@@ -2532,7 +2561,7 @@ Recommendations must explain:
 
 The system must not generate unsupported fertilizer application rates, irrigation schedules, yield predictions or crop-specific prescriptions.
 
-#### 10.2.5 Agricultural Decision Support Dashboard
+#### 10.2.6 Agricultural Decision Support Dashboard
 
 The Agricultural Decision Support dashboard is implemented within the existing Crop Intelligence frontend workspace.
 
@@ -2563,7 +2592,7 @@ Scientific and implementation boundaries:
 * Sample-level crop suitability is not represented as a continuous spatial suitability map.
 * Remote-sensing observations remain evidence rather than definitive crop-health diagnoses.
 * Crop-specific condition interpretation remains subject to validated agricultural calibration.
-* Agricultural alerts and integrated recommendations are displayed as not established until their underlying analytical rules and evidence are implemented.
+* Evidence-based soil constraint assessment is available through the analytical report. Unified multi-source agricultural alerts and integrated recommendations remain not established until their underlying rules and evidence are implemented.
 
 **Status:** Implemented and functionally verified.
 
@@ -2610,6 +2639,7 @@ Completed foundations:
 3. Integrate existing crop suitability results into the soil-analysis workflow.
 4. Implement the Agricultural Decision Support evidence dashboard using existing analytical results.
 5. Validate evidence presentation, independent context lifecycles and scientific limitations.
+6. Implement and integrate evidence-based soil constraint assessment into analytical reporting.
 
 Remaining development:
 
@@ -2628,6 +2658,8 @@ Remaining development:
 | Crop suitability assessment | Implemented / integrated |
 | Crop suitability explanations | Implemented at soil-factor level |
 | Crop condition evidence interpretation | Implemented with calibration limitations |
+| Evidence-based soil constraint assessment | Implemented / tested |
+| Agricultural risk assessment report section | Implemented / tested |
 | Agricultural Decision Support evidence dashboard | Implemented / functionally verified |
 | Soil and crop suitability evidence presentation | Implemented |
 | Crop-condition evidence presentation | Implemented with calibration limitations |
@@ -2637,7 +2669,7 @@ Remaining development:
 | Integrated evidence-linked recommendations | Planned extension |
 | Integrated agricultural intelligence reporting | Existing reporting foundation; extension planned |
 
-**Overall status:** Partially implemented. Existing soil reporting, crop suitability, crop condition interpretation, the Agricultural Decision Support evidence dashboard and evidence-linked soil alerts are implemented. Validated crop-specific calibration, unified multi-source alerts, integrated recommendations and broader agricultural intelligence reporting remain future development.
+**Overall status:** Partially implemented. Existing soil reporting, crop suitability, crop condition interpretation, evidence-based soil constraint assessment, the Agricultural Decision Support evidence dashboard and evidence-linked soil alerts are implemented. Validated crop-specific calibration, unified multi-source alerts, integrated recommendations and broader agricultural intelligence reporting remain future development.
 
 ---
 ## Phase 11 — AgriNexus Workspace

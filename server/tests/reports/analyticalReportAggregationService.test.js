@@ -60,6 +60,12 @@ const soilAnalysisService =
 const agriculturalAlertService =
   require("../../services/cropIntelligence/agriculturalAlertService");
 
+const agriculturalRiskAssessmentIntegrationService =
+  require("../../services/agriculturalRiskAssessmentIntegrationService");
+
+
+
+
 // ============================================================
 // SAMPLE FIXTURES
 // ============================================================
@@ -598,6 +604,7 @@ test(
         "fertilityZoning",
         "historicalComparison",
         "overallSummary",
+        "agriculturalRiskAssessment",
       ];
 
       for (const sectionName of expectedSections) {
@@ -1957,7 +1964,7 @@ test(
 
       assert.equal(
         summary.sections.available,
-        4,
+        5,
         );
 
       assert.equal(
@@ -2770,3 +2777,153 @@ test("agricultural alert failure does not affect report status or errors", async
     restores.restore();
   }
 });
+
+// ============================================================
+// AGRICULTURAL RISK ASSESSMENT
+// ============================================================
+
+test(
+  "assesses only the selected samples in the agricultural risk assessment section",
+  async () => {
+    const restores = createRestoreStack();
+    const original =
+      agriculturalRiskAssessmentIntegrationService
+        .buildAgriculturalRiskAssessmentForSamples;
+
+    let receivedSamples = null;
+
+    try {
+      stubCoreServices(restores);
+
+      restores.add(
+        agriculturalRiskAssessmentIntegrationService,
+        "buildAgriculturalRiskAssessmentForSamples",
+        async (samples) => {
+          receivedSamples = samples;
+
+          return original(samples);
+        },
+      );
+
+      const report =
+        await aggregationService.buildIntegratedAnalyticalGISReport({
+          sampleIds: [1, 3],
+        });
+
+      assert.deepEqual(
+        receivedSamples.map((sample) => sample.id),
+        [1, 3],
+      );
+
+      assert.equal(
+        report.sections.agriculturalRiskAssessment.status,
+        "available",
+      );
+
+      assert.equal(
+        report.sections.agriculturalRiskAssessment.data.observationCount,
+        2,
+      );
+    } finally {
+      restores.restore();
+    }
+  },
+);
+
+test(
+  "preserves unavailable measurements in agricultural risk assessment",
+  async () => {
+    const restores = createRestoreStack();
+
+    try {
+      stubCoreServices(restores);
+
+      restores.add(
+        soilRepository,
+        "getAllSoilSamples",
+        async () => [
+          {
+            ...SAMPLE_001,
+            nitrogen: null,
+          },
+        ],
+      );
+
+      const report =
+        await aggregationService.buildIntegratedAnalyticalGISReport({
+          sampleIds: [1],
+        });
+
+      const assessment =
+        report.sections.agriculturalRiskAssessment;
+
+      assert.equal(
+        assessment.status,
+        "available",
+      );
+
+      assert.equal(
+        assessment.data.observationCount,
+        1,
+      );
+
+      assert.equal(
+        assessment.data.unavailableCounts.nitrogen,
+        1,
+      );
+    } finally {
+      restores.restore();
+    }
+  },
+);
+
+test(
+  "isolates agricultural risk assessment failure and preserves other report sections",
+  async () => {
+    const restores = createRestoreStack();
+
+    try {
+      stubCoreServices(restores);
+
+      restores.add(
+        agriculturalRiskAssessmentIntegrationService,
+        "buildAgriculturalRiskAssessmentForSamples",
+        async () => {
+          throw new Error(
+            "Agricultural risk assessment test failure",
+          );
+        },
+      );
+
+      const report =
+        await aggregationService.buildIntegratedAnalyticalGISReport({});
+
+      assert.equal(report.status, "partial");
+
+      assert.equal(
+        report.sections.agriculturalRiskAssessment.status,
+        "error",
+      );
+
+      assert.equal(
+        report.sections.thematicAnalysis.status,
+        "available",
+      );
+
+      assert.equal(
+        report.sections.sampleSummary.status,
+        "available",
+      );
+
+      assert.ok(
+        report.errors.some(
+          (error) =>
+            error.message ===
+            "Agricultural risk assessment test failure",
+        ),
+      );
+    } finally {
+      restores.restore();
+    }
+  },
+);

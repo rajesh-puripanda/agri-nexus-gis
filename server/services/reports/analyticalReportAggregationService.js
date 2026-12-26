@@ -6,7 +6,7 @@
 //
 // Soil Analysis GIS
 //
-// Phase 10.6.3 â€” Analytical Report Aggregation Service
+// Phase 10.6.3 - Analytical Report Aggregation Service
 //
 // Responsibilities:
 //   1. Validate integrated analytical GIS report requests
@@ -39,14 +39,35 @@
 const soilRepository = require("../../repositories/soilRepository");
 const soilAnalysisService = require("../soilAnalysisService");
 
-const soilAnalysisReportService =  require("../../services/reports/soilAnalysisReportService");
-const spatialAnalysisService = require("../spatialAnalysisService");
-const spatialQueryService = require("../spatialQueryService");
-const interpolationService = require("../interpolationService");
-const fertilityZoningService = require("../fertilityZoningService");
-const historicalContextService = require("../historicalContextService");
-const agriculturalRiskIntegrationService = require("../agriculturalRiskIntegrationService");
-const agriculturalAlertService = require("../cropIntelligence/agriculturalAlertService");
+const soilAnalysisReportService =
+  require("../../services/reports/soilAnalysisReportService");
+
+const spatialAnalysisService =
+  require("../spatialAnalysisService");
+
+const spatialQueryService =
+  require("../spatialQueryService");
+
+const interpolationService =
+  require("../interpolationService");
+
+const fertilityZoningService =
+  require("../fertilityZoningService");
+
+const historicalContextService =
+  require("../historicalContextService");
+
+// Legacy weighted agricultural risk integration.
+// Preserved independently from evidence-based assessment.
+const agriculturalRiskIntegrationService =
+  require("../agriculturalRiskIntegrationService");
+
+// New evidence-based agricultural risk assessment.
+const agriculturalRiskAssessmentIntegrationService =
+  require("../agriculturalRiskAssessmentIntegrationService");
+
+const agriculturalAlertService =
+  require("../cropIntelligence/agriculturalAlertService");
 
 // ============================================================
 // CONSTANTS
@@ -187,7 +208,13 @@ function createEmptyReport() {
       interpolation: createSection("not_requested"),
       fertilityZoning: createSection("not_requested"),
       historicalComparison: createSection("not_requested"),
+
+      // Legacy weighted agricultural risk.
       agriculturalRisk: createSection("not_requested"),
+
+      // New automatic evidence-based assessment.
+      agriculturalRiskAssessment: createSection("unavailable"),
+
       agriculturalAlerts: createSection("unavailable"),
       overallSummary: createSection("unavailable"),
     },
@@ -270,29 +297,30 @@ function validateRequest(request) {
     "historical",
   );
 
-      validateOptionalObject(
-      request.agriculturalRisk,
-      "agriculturalRisk",
-    );
+  validateOptionalObject(
+    request.agriculturalRisk,
+    "agriculturalRisk",
+  );
+
+  if (
+    request.agriculturalRisk &&
+    request.agriculturalRisk.inputsByObservationId !== undefined
+  ) {
+    const inputsByObservationId =
+      request.agriculturalRisk.inputsByObservationId;
 
     if (
-      request.agriculturalRisk &&
-      request.agriculturalRisk.inputsByObservationId !== undefined
+      !inputsByObservationId ||
+      typeof inputsByObservationId !== "object" ||
+      Array.isArray(inputsByObservationId)
     ) {
-      const inputsByObservationId =
-        request.agriculturalRisk.inputsByObservationId;
-
-      if (
-        !inputsByObservationId ||
-        typeof inputsByObservationId !== "object" ||
-        Array.isArray(inputsByObservationId)
-      ) {
-        throw new Error(
-          "agriculturalRisk.inputsByObservationId must be an object.",
-        );
-      }
+      throw new Error(
+        "agriculturalRisk.inputsByObservationId must be an object.",
+      );
     }
-return true;
+  }
+
+  return true;
 }
 
 function validateOptionalObject(value, fieldName) {
@@ -646,6 +674,112 @@ async function buildFertilityZoning(request) {
 }
 
 // ============================================================
+// LEGACY WEIGHTED AGRICULTURAL RISK
+// ============================================================
+//
+// This remains the existing opt-in weighted-index pathway.
+// It is intentionally independent of the new evidence-based
+// agricultural risk assessment.
+//
+// ============================================================
+
+async function buildAgriculturalRisk(
+  request,
+  selectedSamples,
+) {
+  if (!isRequested(request.agriculturalRisk)) {
+    return createSection("not_requested");
+  }
+
+  const agriculturalRisk =
+    request.agriculturalRisk;
+
+  const inputsByObservationId =
+    agriculturalRisk.inputsByObservationId;
+
+  if (
+    !inputsByObservationId ||
+    typeof inputsByObservationId !== "object" ||
+    Array.isArray(inputsByObservationId)
+  ) {
+    return createSection(
+      "error",
+      null,
+      {
+        code:
+          "AGRICULTURAL_RISK_INPUTS_UNAVAILABLE",
+        message:
+          "Agricultural risk requires inputsByObservationId.",
+      },
+    );
+  }
+
+  return executeSection(
+    "agricultural_risk",
+    () => {
+      const observations = [];
+
+      for (const sample of selectedSamples) {
+        const observationId =
+          sample.sample_code !== undefined &&
+          sample.sample_code !== null
+            ? String(sample.sample_code)
+            : String(sample.id);
+
+        const analysis =
+          soilAnalysisService.analyzeSample(sample);
+
+        const riskInputs =
+          inputsByObservationId[observationId];
+
+        observations.push(
+          agriculturalRiskIntegrationService
+            .buildIntegratedRiskObservation(
+              observationId,
+              analysis,
+              riskInputs,
+            ),
+        );
+      }
+
+      return agriculturalRiskIntegrationService
+        .buildIntegratedRiskResult(observations);
+    },
+  );
+}
+
+// ============================================================
+// EVIDENCE-BASED AGRICULTURAL RISK ASSESSMENT
+// ============================================================
+//
+// This is the automatic classification-evidence pathway.
+//
+// It:
+//   - uses only the already-selected current samples
+//   - delegates authoritative analysis to existing services
+//   - preserves measured values, units, and classifications
+//   - does not calculate a weighted risk score
+//   - does not infer crop damage or yield
+//   - does not generate management recommendations
+//
+// Failures are isolated to this report section.
+//
+// ============================================================
+
+async function buildAgriculturalRiskAssessment(
+  selectedSamples,
+) {
+  return executeSection(
+    "agricultural_risk_assessment",
+    () =>
+      agriculturalRiskAssessmentIntegrationService
+        .buildAgriculturalRiskAssessmentForSamples(
+          selectedSamples,
+        ),
+  );
+}
+
+// ============================================================
 // HISTORICAL COMPARISON
 // ============================================================
 //
@@ -662,72 +796,6 @@ async function buildFertilityZoning(request) {
 // No candidate/comparison service is called directly here.
 //
 // ============================================================
-
-  async function buildAgriculturalRisk(
-    request,
-    selectedSamples,
-  ) {
-    if (!isRequested(request.agriculturalRisk)) {
-      return createSection("not_requested");
-    }
-
-    const agriculturalRisk =
-      request.agriculturalRisk;
-
-    const inputsByObservationId =
-      agriculturalRisk.inputsByObservationId;
-
-    if (
-      !inputsByObservationId ||
-      typeof inputsByObservationId !== "object" ||
-      Array.isArray(inputsByObservationId)
-    ) {
-      return createSection(
-        "error",
-        null,
-        {
-          code:
-            "AGRICULTURAL_RISK_INPUTS_UNAVAILABLE",
-          message:
-            "Agricultural risk requires inputsByObservationId.",
-        },
-      );
-    }
-
-    return executeSection(
-      "agricultural_risk",
-      () => {
-        const observations = [];
-
-        for (const sample of selectedSamples) {
-          const observationId =
-            sample.sample_code !== undefined &&
-            sample.sample_code !== null
-              ? String(sample.sample_code)
-              : String(sample.id);
-
-          const analysis =
-            soilAnalysisService.analyzeSample(sample);
-
-          const riskInputs =
-            inputsByObservationId[observationId];
-
-          observations.push(
-            agriculturalRiskIntegrationService
-              .buildIntegratedRiskObservation(
-                observationId,
-                analysis,
-                riskInputs,
-              ),
-          );
-        }
-
-        return agriculturalRiskIntegrationService
-          .buildIntegratedRiskResult(observations);
-      },
-    );
-  }
-
 
 async function buildHistoricalComparison(request) {
   if (!isRequested(request.historical)) {
@@ -822,47 +890,47 @@ function buildAnalysisContext(
   }
 
   if (
-  report.sections.historicalComparison.status ===
-    "available" &&
-  report.sections.historicalComparison.data
-) {
-  const historicalData =
-    report.sections.historicalComparison.data;
+    report.sections.historicalComparison.status ===
+      "available" &&
+    report.sections.historicalComparison.data
+  ) {
+    const historicalData =
+      report.sections.historicalComparison.data;
 
-  const historicalRequest =
-    request.historical || {};
+    const historicalRequest =
+      request.historical || {};
 
-  const historicalMetadata =
-    historicalData.metadata || {};
+    const historicalMetadata =
+      historicalData.metadata || {};
 
-  const historicalProvenance =
-    historicalData.provenance || {};
+    const historicalProvenance =
+      historicalData.provenance || {};
 
-  report.analysisContext.historicalContext = {
-    requested: true,
+    report.analysisContext.historicalContext = {
+      requested: true,
 
-    sampleId:
-      historicalRequest.sampleId !== undefined &&
-      historicalRequest.sampleId !== null
-        ? Number(historicalRequest.sampleId)
-        : null,
+      sampleId:
+        historicalRequest.sampleId !== undefined &&
+        historicalRequest.sampleId !== null
+          ? Number(historicalRequest.sampleId)
+          : null,
 
-    parameter:
-      historicalRequest.parameter
-        ? normalizeParameter(
-            historicalRequest.parameter,
-          )
-        : null,
+      parameter:
+        historicalRequest.parameter
+          ? normalizeParameter(
+              historicalRequest.parameter,
+            )
+          : null,
 
-    status:
-      historicalData.status || null,
+      status:
+        historicalData.status || null,
 
-    candidateSelection:
-      historicalMetadata.candidateSelection ||
-      historicalProvenance.candidateSelection ||
-      "nearest_candidate_only",
-  };
-}
+      candidateSelection:
+        historicalMetadata.candidateSelection ||
+        historicalProvenance.candidateSelection ||
+        "nearest_candidate_only",
+    };
+  }
 }
 
 // ============================================================
@@ -940,31 +1008,42 @@ function getSectionMetadata(
     };
   }
 
-// Historical context exposes provenance and metadata
-// separately. Combine them without changing the
-// authoritative historical result.
-if (
-  sectionName === "historicalComparison"
-) {
+  // Historical context exposes provenance and metadata
+  // separately. Combine them without changing the
+  // authoritative historical result.
   if (
-    data.provenance ||
-    data.metadata
+    sectionName === "historicalComparison"
+  ) {
+    if (
+      data.provenance ||
+      data.metadata
+    ) {
+      return {
+        ...(data.provenance || {}),
+        ...(data.metadata || {}),
+      };
+    }
+
+    return null;
+  }
+
+  // Evidence-based agricultural risk assessment exposes
+  // method and version at the result level.
+  if (
+    sectionName === "agriculturalRiskAssessment"
   ) {
     return {
-      ...(data.provenance || {}),
-      ...(data.metadata || {}),
+      version: data.version || null,
+      method: data.method || null,
     };
   }
 
+  // Other analytical services use metadata.
+  if (data.metadata) {
+    return data.metadata;
+  }
+
   return null;
-}
-
-// Other analytical services use metadata.
-if (data.metadata) {
-  return data.metadata;
-}
-
-return null;
 }
 
 function buildSectionProvenance(
@@ -989,6 +1068,15 @@ function buildSectionProvenance(
             item.version || null,
         }),
       );
+  }
+
+  // Preserve explicit assessment version and method.
+  if (metadata.version !== undefined && metadata.version !== null) {
+    sectionProvenance.version = metadata.version;
+  }
+
+  if (metadata.method !== undefined && metadata.method !== null) {
+    sectionProvenance.method = metadata.method;
   }
 
   if (
@@ -1078,7 +1166,12 @@ function buildOverallSummary(report) {
     "interpolation",
     "fertilityZoning",
     "historicalComparison",
+
+    // Legacy weighted risk.
     "agriculturalRisk",
+
+    // New evidence-based assessment.
+    "agriculturalRiskAssessment",
   ];
 
   const counts = {
@@ -1169,11 +1262,16 @@ function collectSectionErrors(report) {
       });
     }
   }
-  const alertSection = report.sections.agriculturalAlerts;
+
+  const alertSection =
+    report.sections.agriculturalAlerts;
 
   if (
     alertSection &&
-    (alertSection.status === "error" || alertSection.status === "unavailable")
+    (
+      alertSection.status === "error" ||
+      alertSection.status === "unavailable"
+    )
   ) {
     report.warnings.push({
       section: "agriculturalAlerts",
@@ -1182,6 +1280,7 @@ function collectSectionErrors(report) {
     });
   }
 }
+
 // ============================================================
 // ROOT REPORT STATUS
 // ============================================================
@@ -1220,7 +1319,12 @@ function finalizeReportStatus(report) {
     "interpolation",
     "fertilityZoning",
     "historicalComparison",
+
+    // Legacy weighted risk.
     "agriculturalRisk",
+
+    // Automatic evidence-based assessment.
+    "agriculturalRiskAssessment",
   ];
 
   const requestedSections =
@@ -1344,24 +1448,41 @@ async function buildIntegratedAnalyticalGISReport(
 
     // --------------------------------------------------------
     // Agricultural alerts use existing thematic classifications.
-    try {
-      const thematicSection = report.sections.thematicAnalysis;
+    // --------------------------------------------------------
 
-      if (thematicSection.status === "available" && thematicSection.data) {
-        report.sections.agriculturalAlerts = createSection(
-          "available",
-          agriculturalAlertService.generateAgriculturalAlerts(thematicSection.data),
-        );
+    try {
+      const thematicSection =
+        report.sections.thematicAnalysis;
+
+      if (
+        thematicSection.status === "available" &&
+        thematicSection.data
+      ) {
+        report.sections.agriculturalAlerts =
+          createSection(
+            "available",
+            agriculturalAlertService
+              .generateAgriculturalAlerts(
+                thematicSection.data,
+              ),
+          );
       } else {
-        report.sections.agriculturalAlerts = createSection("unavailable");
+        report.sections.agriculturalAlerts =
+          createSection("unavailable");
       }
     } catch (error) {
-      report.sections.agriculturalAlerts = createSection(
-        "error",
-        null,
-        normalizeError(error, "agricultural_alerts"),
-      );
+      report.sections.agriculturalAlerts =
+        createSection(
+          "error",
+          null,
+          normalizeError(
+            error,
+            "agricultural_alerts",
+          ),
+        );
     }
+
+    // --------------------------------------------------------
     // 6. Spatial analysis.
     // --------------------------------------------------------
 
@@ -1409,7 +1530,9 @@ async function buildIntegratedAnalyticalGISReport(
       );
 
     // --------------------------------------------------------
-    // 11. Agricultural risk.
+    // 11. Legacy weighted agricultural risk.
+    //
+    // Existing opt-in behaviour is preserved.
     // --------------------------------------------------------
 
     report.sections.agriculturalRisk =
@@ -1419,7 +1542,19 @@ async function buildIntegratedAnalyticalGISReport(
       );
 
     // --------------------------------------------------------
-    // 12. Build analysis context from established sections.
+    // 12. Automatic evidence-based agricultural assessment.
+    //
+    // Uses selectedSamples already established above.
+    // Does not perform another repository query.
+    // --------------------------------------------------------
+
+    report.sections.agriculturalRiskAssessment =
+      await buildAgriculturalRiskAssessment(
+        selectedSamples,
+      );
+
+    // --------------------------------------------------------
+    // 13. Build analysis context from established sections.
     // --------------------------------------------------------
 
     buildAnalysisContext(
@@ -1429,25 +1564,25 @@ async function buildIntegratedAnalyticalGISReport(
     );
 
     // --------------------------------------------------------
-    // 13. Preserve section provenance.
+    // 14. Preserve section provenance.
     // --------------------------------------------------------
 
     buildProvenance(report);
 
     // --------------------------------------------------------
-    // 14. Build aggregation-only overall summary.
+    // 15. Build aggregation-only overall summary.
     // --------------------------------------------------------
 
     buildOverallSummary(report);
 
     // --------------------------------------------------------
-    // 15. Collect section errors/warnings.
+    // 16. Collect section errors/warnings.
     // --------------------------------------------------------
 
     collectSectionErrors(report);
 
     // --------------------------------------------------------
-    // 16. Determine final report status.
+    // 17. Determine final report status.
     // --------------------------------------------------------
 
     finalizeReportStatus(report);
@@ -1501,7 +1636,12 @@ module.exports = {
   buildInterpolation,
   buildFertilityZoning,
   buildHistoricalComparison,
+
+  // Legacy weighted risk.
   buildAgriculturalRisk,
+
+  // New evidence-based assessment.
+  buildAgriculturalRiskAssessment,
 
   buildAnalysisContext,
   buildProvenance,
@@ -1510,8 +1650,3 @@ module.exports = {
 
   buildIntegratedAnalyticalGISReport,
 };
-
-
-
-
-
