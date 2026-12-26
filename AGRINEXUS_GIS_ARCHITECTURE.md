@@ -6461,3 +6461,16 @@ The frontend remains presentation-only and must consume the GeoTIFF spatial refe
 The remaining implementation gap is to establish how Sentinel-2 product/tile georeferencing is obtained from the Copernicus source and propagated into `spatialReference` before raster processing.
 
 No frontend CRS workaround should be implemented until this acquisition-side contract is resolved.
+
+## Trends Workspace — December 2026
+
+The Trends workspace presents temporal NDVI comparisons using the existing
+Sentinel-2 observation discovery and temporal analysis workflow.
+
+- Reuses existing temporal comparison controls and API.
+- Introduces no new backend service or scientific calculation.
+- Preserves `comparison_minus_baseline` semantics.
+- Temporal change remains uncalibrated evidence, not a definitive crop-health diagnosis.
+
+This is a frontend workspace separation only. Existing Remote Sensing
+and Temporal Intelligence services remain authoritative.

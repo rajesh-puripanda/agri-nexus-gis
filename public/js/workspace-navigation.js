@@ -211,6 +211,14 @@
         workspace !== "crop"
       );
 
+      const trendsRail =
+        document.getElementById("trendsRail");
+
+      trendsRail?.classList.toggle(
+        "is-hidden",
+        workspace !== "trends"
+      );
+
       activeWorkspace =
         workspace;
 
@@ -235,6 +243,13 @@
           "function"
       ) {
         window.openCropIntelligenceTool();
+      }
+
+      if (
+        workspace === "trends" &&
+        typeof window.openTrendsTool === "function"
+      ) {
+        window.openTrendsTool();
       }
 
       return true;
@@ -374,6 +389,14 @@
     cropRail?.classList.toggle(
       "is-hidden",
       workspace !== "crop"
+    );
+
+    const trendsRail =
+      document.getElementById("trendsRail");
+
+    trendsRail?.classList.toggle(
+      "is-hidden",
+      workspace !== "trends"
     );
 
     activeWorkspace =

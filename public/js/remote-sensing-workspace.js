@@ -4836,6 +4836,16 @@ observationCount:
     return true;
   }
 
+  function openTrendsTool() {
+    discoverSentinel2Observations().catch((error) => {
+      console.error(
+        "Unable to discover Sentinel-2 observations for Trends:",
+        error
+      );
+    });
+
+    return true;
+  }
   function openCropIntelligenceTool() {
     const { observationResults } = getElements();
 
@@ -5924,6 +5934,9 @@ observationCount:
 
   window.loadRemoteSensingMap =
     loadRemoteSensingMap;
+
+  window.openTrendsTool =
+    openTrendsTool;
 
   window.openCropIntelligenceTool =
     openCropIntelligenceTool;

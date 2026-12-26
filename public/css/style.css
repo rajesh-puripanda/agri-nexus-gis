@@ -4035,12 +4035,12 @@ PRINT
   content: "▸";
 }
 /* Crop Intelligence: occupy the full right-rail height. */
-.agri-context-workspace:has(> #cropIntelligenceRail:not(.is-hidden))
+.agri-context-workspace:has(> :is(#cropIntelligenceRail, #trendsRail):not(.is-hidden))
 > .agri-context-content {
   display: none;
 }
 
-.agri-context-workspace > #cropIntelligenceRail {
+.agri-context-workspace > :is(#cropIntelligenceRail, #trendsRail) {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
@@ -4050,14 +4050,14 @@ PRINT
   margin: 0;
   overflow: hidden;
 }
-.agri-context-workspace > #cropIntelligenceRail.is-hidden {
+.agri-context-workspace > :is(#cropIntelligenceRail, #trendsRail).is-hidden {
   display: none;
 }
-#cropIntelligenceRail > .agri-intelligence-panel-header {
+:is(#cropIntelligenceRail, #trendsRail) > .agri-intelligence-panel-header {
   flex: 0 0 auto;
 }
 
-#cropIntelligenceRail > .agri-intelligence-panel-content {
+:is(#cropIntelligenceRail, #trendsRail) > .agri-intelligence-panel-content {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
