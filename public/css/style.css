@@ -4050,14 +4050,18 @@ PRINT
   margin: 0;
   overflow: hidden;
 }
-.agri-context-workspace > :is(#cropIntelligenceRail, #trendsRail).is-hidden {
+.agri-context-workspace >
+  :is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail).is-hidden {
   display: none;
 }
-:is(#cropIntelligenceRail, #trendsRail) > .agri-intelligence-panel-header {
+
+:is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail)
+  > .agri-intelligence-panel-header {
   flex: 0 0 auto;
 }
 
-:is(#cropIntelligenceRail, #trendsRail) > .agri-intelligence-panel-content {
+:is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail)
+  > .agri-intelligence-panel-content {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;

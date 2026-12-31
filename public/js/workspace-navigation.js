@@ -219,6 +219,16 @@
         workspace !== "trends"
       );
 
+      const agriculturalRiskRail =
+        document.getElementById(
+          "agriculturalRiskRail"
+        );
+
+      agriculturalRiskRail?.classList.toggle(
+        "is-hidden",
+        workspace !== "risk"
+      );
+
       activeWorkspace =
         workspace;
 
@@ -252,6 +262,12 @@
         window.openTrendsTool();
       }
 
+      if (
+        workspace === "risk" &&
+        typeof window.openRiskTool === "function"
+      ) {
+        window.openRiskTool();
+      }
       return true;
     }
 
@@ -398,6 +414,16 @@
       "is-hidden",
       workspace !== "trends"
     );
+
+      const agriculturalRiskRail =
+        document.getElementById(
+          "agriculturalRiskRail"
+        );
+
+      agriculturalRiskRail?.classList.toggle(
+        "is-hidden",
+        workspace !== "risk"
+      );
 
     activeWorkspace =
       workspace;

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -821,6 +821,53 @@
           </div>
         </section>
       </div>
+        <section
+          id="agriculturalRiskRail"
+          class="agri-intelligence-panel is-hidden"
+          aria-labelledby="agriculturalRiskRailTitle"
+        >
+          <div class="agri-intelligence-panel-header">
+            <div>
+              <span class="agri-context-kicker">
+                AGRICULTURAL INTELLIGENCE
+              </span>
+              <h2 id="agriculturalRiskRailTitle">
+                Agricultural Risk
+              </h2>
+            </div>
+          </div>
+
+          <div
+            id="agriculturalRiskRailContent"
+            class="agri-intelligence-panel-content"
+          >
+            <div class="crop-intelligence-section">
+              <h3>Soil Constraint Assessment</h3>
+              <p>
+                Evidence-based assessment of soil constraints
+                using existing soil analysis classifications.
+              </p>
+
+              <button
+                type="button"
+                id="generateAgriculturalRiskAssessment"
+                class="secondary-button"
+              >
+                Generate Risk Assessment
+              </button>
+
+              <div
+                id="agriculturalRiskAssessmentOutput"
+                aria-live="polite"
+              >
+                <p class="analysis-empty-state">
+                  Generate an integrated report to view
+                  agricultural risk assessment evidence.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
     </aside>
 
@@ -1799,6 +1846,7 @@
     <script src="/js/remote-sensing-workspace.js"></script>
     <script src="/js/workspace-navigation.js"></script>
     <script src="/js/integrated-report.js"></script>
+    <script src="/js/risk-workspace.js"></script>
     <script src="/js/app.js"></script>
   </body>
 </html>

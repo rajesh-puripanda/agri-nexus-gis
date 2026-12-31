@@ -1,19 +1,9 @@
-﻿// ============================================================
-// server/server.js
-// ============================================================
-//
-// Soil Analysis GIS
-//
-// Phase 10.6  Historical GIS Context REST API
-//
-// ============================================================
-
 const express = require("express");
 const path = require("path");
 const dotenv = require("dotenv");
 
 // ============================================================
-// LOAD ENVIRONMENT FIRST
+// LOAD ENVIRONMENT
 // ============================================================
 
 dotenv.config();
@@ -44,24 +34,36 @@ const rasterIndexBatchWorkflowRoutes = require("./routes/rasterIndexBatchWorkflo
 const remoteSensingIndexCatalogRoutes = require("./routes/remoteSensingIndexCatalogRoutes");
 const rasterOutputRoutes = require("./routes/rasterOutputRoutes");
 const ensureRasterIndexRoutes = require("./routes/ensureRasterIndexRoutes");
+
 const sentinel2IndexProductionWorkflowRoutes =
-  require("./routes/sentinel2IndexProductionWorkflowRoutes");
+    require("./routes/sentinel2IndexProductionWorkflowRoutes");
+
 const sentinel2IndexAvailabilityRoutes =
-  require("./routes/sentinel2IndexAvailabilityRoutes");
+    require("./routes/sentinel2IndexAvailabilityRoutes");
+
 const cropConditionInterpretationRoutes =
-  require("./routes/cropConditionInterpretationRoutes");
+    require("./routes/cropConditionInterpretationRoutes");
+
 const sentinel2ObservationDiscoveryRoutes =
-  require("./routes/sentinel2ObservationDiscoveryRoutes");
+    require("./routes/sentinel2ObservationDiscoveryRoutes");
+
 const sentinel2LocalObservationRoutes =
-  require("./routes/sentinel2LocalObservationRoutes");
-const rasterLayerConfigRoutes = require("./routes/rasterLayerConfigRoutes");
-const vectorLayerConfigRoutes = require("./routes/vectorLayerConfigRoutes");
+    require("./routes/sentinel2LocalObservationRoutes");
+
+const rasterLayerConfigRoutes =
+    require("./routes/rasterLayerConfigRoutes");
+
+const vectorLayerConfigRoutes =
+    require("./routes/vectorLayerConfigRoutes");
 
 // ============================================================
 // APPLICATION
 // ============================================================
 
 const app = express();
+
+// Render assigns PORT dynamically.
+// 3000 is used as the local development fallback.
 const PORT = Number(process.env.PORT || 3000);
 
 // ============================================================
@@ -71,9 +73,9 @@ const PORT = Number(process.env.PORT || 3000);
 app.use(express.json());
 
 app.use(
-  express.urlencoded({
-    extended: true,
-  }),
+    express.urlencoded({
+        extended: true
+    })
 );
 
 // ============================================================
@@ -95,18 +97,18 @@ app.use("/api/soil-samples", soilRoutes);
 app.use("/api/soil-analysis/spatial", spatialAnalysisRoutes);
 
 app.use(
-  "/api/soil-analysis/historical-context",
-  historicalContextRoutes,
+    "/api/soil-analysis/historical-context",
+    historicalContextRoutes
 );
 
 app.use(
-  "/api/soil-analysis/historical",
-  historicalComparisonRoutes,
+    "/api/soil-analysis/historical",
+    historicalComparisonRoutes
 );
 
 app.use(
-  "/api/soil-analysis/historical/candidates",
-  historicalCandidateRoutes,
+    "/api/soil-analysis/historical/candidates",
+    historicalCandidateRoutes
 );
 
 app.use("/api/soil-analysis", soilAnalysisRoutes);
@@ -123,8 +125,8 @@ app.use("/api/soil-interpolation", interpolationRoutes);
 // ============================================================
 
 app.use(
-  "/api/soil-fertility-zoning",
-  fertilityZoningRoutes,
+    "/api/soil-fertility-zoning",
+    fertilityZoningRoutes
 );
 
 // ============================================================
@@ -132,8 +134,8 @@ app.use(
 // ============================================================
 
 app.use(
-  "/api/reports",
-  analyticalReportRoutes,
+    "/api/reports",
+    analyticalReportRoutes
 );
 
 // ============================================================
@@ -141,18 +143,18 @@ app.use(
 // ============================================================
 
 app.use(
-  "/api/remote-sensing/raster",
-  rasterIndexWorkflowRoutes,
+    "/api/remote-sensing/raster",
+    rasterIndexWorkflowRoutes
 );
 
 app.use(
-  "/api/remote-sensing/raster",
-  rasterIndexBatchWorkflowRoutes,
+    "/api/remote-sensing/raster",
+    rasterIndexBatchWorkflowRoutes
 );
 
 app.use(
-  "/api/remote-sensing/raster",
-  multiSourceRasterIndexWorkflowRoutes,
+    "/api/remote-sensing/raster",
+    multiSourceRasterIndexWorkflowRoutes
 );
 
 app.use(
@@ -160,33 +162,40 @@ app.use(
     rasterOutputRoutes
 );
 
-  app.use(
-      "/api/remote-sensing/raster",
-      ensureRasterIndexRoutes
-  );
+app.use(
+    "/api/remote-sensing/raster",
+    ensureRasterIndexRoutes
+);
 
 app.use(
     "/api/remote-sensing/indices",
     remoteSensingIndexCatalogRoutes
 );
 
+// ============================================================
+// SENTINEL-2 AND REMOTE SENSING APIs
+// ============================================================
+
 app.use(
-  "/api/remote-sensing",
-  sentinel2IndexProductionWorkflowRoutes
+    "/api/remote-sensing",
+    sentinel2IndexProductionWorkflowRoutes
 );
+
 app.use(
-  "/api/remote-sensing",
-  sentinel2ObservationDiscoveryRoutes
+    "/api/remote-sensing",
+    sentinel2ObservationDiscoveryRoutes
 );
+
 app.use(
-  "/api/remote-sensing",
-  sentinel2LocalObservationRoutes
+    "/api/remote-sensing",
+    sentinel2LocalObservationRoutes
 );
 
 app.use(
     "/api/remote-sensing",
     sentinel2IndexAvailabilityRoutes
 );
+
 app.use(
     "/api/remote-sensing",
     cropConditionInterpretationRoutes
@@ -197,8 +206,8 @@ app.use(
 // ============================================================
 
 app.use(
-  "/api/raster-layers",
-  rasterLayerConfigRoutes,
+    "/api/raster-layers",
+    rasterLayerConfigRoutes
 );
 
 // ============================================================
@@ -206,20 +215,20 @@ app.use(
 // ============================================================
 
 app.use(
-  "/api/vector-layers",
-  vectorLayerConfigRoutes,
+    "/api/vector-layers",
+    vectorLayerConfigRoutes
 );
 
 // ============================================================
 // HEALTH CHECK
 // ============================================================
 
-app.get("/api/health", async (req, res) => {
-  res.json({
-    success: true,
-    application: "AgriNexus GIS",
-    status: "running",
-  });
+app.get("/api/health", (req, res) => {
+    res.json({
+        success: true,
+        application: "AgriNexus GIS",
+        status: "running"
+    });
 });
 
 // ============================================================
@@ -227,11 +236,11 @@ app.get("/api/health", async (req, res) => {
 // ============================================================
 
 app.use("/api", (req, res) => {
-  res.status(404).json({
-    success: false,
-    message: "API endpoint not found.",
-    path: req.originalUrl,
-  });
+    res.status(404).json({
+        success: false,
+        message: "API endpoint not found.",
+        path: req.originalUrl
+    });
 });
 
 // ============================================================
@@ -239,74 +248,79 @@ app.use("/api", (req, res) => {
 // ============================================================
 
 async function startServer() {
-  console.log("");
-  console.log("========================================");
-  console.log(" AGRINEXUS GIS");
-  console.log("========================================");
 
-  try {
-    console.log("Environment loaded");
+    console.log("");
+    console.log("========================================");
+    console.log(" AGRINEXUS GIS");
+    console.log("========================================");
 
-    await testDatabaseConnection();
+    try {
 
-    const server = app.listen(PORT, () => {
-      console.log("");
-      console.log("AgriNexus GIS Server running on port " + PORT);
-      console.log("");
-      console.log("Open: http://localhost:" + PORT);
-      console.log("");
-      console.log("Soil Sample API: /api/soil-samples");
-      console.log("Soil Analysis API: /api/soil-analysis");
-      console.log(
-        "Spatial Analysis API: /api/soil-analysis/spatial",
-      );
-      console.log(
-        "Historical Context API: /api/soil-analysis/historical-context",
-      );
-      console.log(
-        "Historical Comparison API: /api/soil-analysis/historical",
-      );
-      console.log(
-        "Historical Candidate API: /api/soil-analysis/historical/candidates",
-      );
-      console.log(
-        "Soil Interpolation API: /api/soil-interpolation",
-      );
-      console.log(
-        "Soil Fertility Zoning API: /api/soil-fertility-zoning",
-      );
-      console.log("");
-      console.log("========================================");
-    });
+        console.log("Environment loaded");
 
-    console.log(
-      "Integrated Analytical GIS Reporting API: /api/reports/integrated-analytical-gis",
-    );
+        // Verify database before accepting requests.
+        await testDatabaseConnection();
 
-    // --------------------------------------------------------
-    // Graceful shutdown
-    // --------------------------------------------------------
+        // Render-compatible server binding.
+        const server = app.listen(PORT, "0.0.0.0", () => {
 
-    const shutdown = async (signal) => {
-      console.log("");
-      console.log(`${signal} received. Shutting down server...`);
+            console.log("");
+            console.log("========================================");
+            console.log(" AgriNexus GIS Server Started");
+            console.log("========================================");
+            console.log("Port: " + PORT);
+            console.log("Host: 0.0.0.0");
+            console.log("");
 
-      server.close(() => {
-        console.log("HTTP server stopped.");
-        process.exit(0);
-      });
-    };
+            if (process.env.NODE_ENV !== "production") {
+                console.log("Open: http://localhost:" + PORT);
+            }
 
-    process.on("SIGINT", () => shutdown("SIGINT"));
-    process.on("SIGTERM", () => shutdown("SIGTERM"));
-  } catch (error) {
-    console.error("");
-    console.error("========================================");
-    console.error(" SERVER STARTUP FAILED");
-    console.error("========================================");
-    console.error(error);
-    process.exit(1);
-  }
+            console.log("");
+            console.log("AgriNexus Sample API: /api/soil-samples");
+            console.log("AgriNexus Analysis API: /api/soil-analysis");
+            console.log("Spatial Analysis API: /api/soil-analysis/spatial");
+            console.log("Historical Context API: /api/soil-analysis/historical-context");
+            console.log("Historical Comparison API: /api/soil-analysis/historical");
+            console.log("Historical Candidate API: /api/soil-analysis/historical/candidates");
+            console.log("AgriNexus Interpolation API: /api/soil-interpolation");
+            console.log("AgriNexus Fertility Zoning API: /api/soil-fertility-zoning");
+            console.log("Analytical Reports API: /api/reports");
+            console.log("Health Check: /api/health");
+
+            console.log("");
+            console.log("========================================");
+        });
+
+        // ====================================================
+        // GRACEFUL SHUTDOWN
+        // ====================================================
+
+        const shutdown = (signal) => {
+
+            console.log("");
+            console.log(`${signal} received. Shutting down server...`);
+
+            server.close(() => {
+                console.log("HTTP server stopped.");
+                process.exit(0);
+            });
+        };
+
+        process.on("SIGINT", () => shutdown("SIGINT"));
+        process.on("SIGTERM", () => shutdown("SIGTERM"));
+
+    } catch (error) {
+
+        console.error("");
+        console.error("========================================");
+        console.error(" SERVER STARTUP FAILED");
+        console.error("========================================");
+
+        console.error(error);
+
+        process.exit(1);
+    }
 }
 
 // ============================================================
@@ -314,8 +328,8 @@ async function startServer() {
 // ============================================================
 
 module.exports = {
-  app,
-  startServer,
+    app,
+    startServer
 };
 
 // ============================================================
@@ -323,5 +337,5 @@ module.exports = {
 // ============================================================
 
 if (require.main === module) {
-  startServer();
+    startServer();
 }

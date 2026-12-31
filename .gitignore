@@ -6,6 +6,9 @@ node_modules/
 .env.*
 !.env.example
 
+# Database certificates
+server/config/certs/
+
 # Logs
 *.log
 logs/
