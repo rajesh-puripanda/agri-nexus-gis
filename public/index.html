@@ -362,8 +362,6 @@
             class="agri-intelligence-panel-content"
           >
 
-          </div>
-
           <div class="remote-sensing-index-categories">
 
             <section
@@ -871,7 +869,8 @@
 
     </aside>
 
-</aside>
+  </div>
+
   <section
     id="remoteSensingBottomRail"
     class="remote-sensing-bottom-rail"
@@ -1062,9 +1061,34 @@
   ></div>
 </div>
             </section>
-            </section>
+            <section
+            id="agriculturalRiskDetails"
+            class="remote-sensing-observation-results is-hidden"
+            aria-labelledby="agriculturalRiskDetailsTitle"
+          >
+            <div class="remote-sensing-observation-header">
+              <div>
+                <span class="remote-sensing-category-kicker">
+                  AGRICULTURAL INTELLIGENCE
+                </span>
+                <h3 id="agriculturalRiskDetailsTitle">
+                  Soil Constraint Assessment Details
+                </h3>
+              </div>
+            </div>
 
-  </div>
+            <div
+              id="agriculturalRiskDetailsOutput"
+              aria-live="polite"
+            >
+              <p class="analysis-empty-state">
+                Generate a risk assessment to view individual
+                observations and supporting evidence.
+              </p>
+            </div>
+          </section>
+    </div>
+  </section>
 
   <!-- ===================================================
        PHASE 11.7  HISTORICAL REPORT WORKSPACE

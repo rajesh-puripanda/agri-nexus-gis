@@ -217,19 +217,28 @@
   }
 
   function renderAgriculturalRiskAssessment(report) {
-    const output = getElement(
+    const summaryOutput = getElement(
       "agriculturalRiskAssessmentOutput",
     );
 
-    if (!output) {
+    const detailsOutput = getElement(
+      "agriculturalRiskDetailsOutput",
+    );
+
+    if (!summaryOutput || !detailsOutput) {
       return;
     }
 
-    output.replaceChildren();
+    summaryOutput.replaceChildren();
+    detailsOutput.replaceChildren();
+
+    function showBoth(message, className) {
+      showMessage(summaryOutput, message, className);
+      showMessage(detailsOutput, message, className);
+    }
 
     if (!report || !report.sections) {
-      showMessage(
-        output,
+      showBoth(
         "Generate an integrated report to view agricultural risk assessment evidence.",
       );
       return;
@@ -239,8 +248,7 @@
       report.sections.agriculturalRiskAssessment;
 
     if (!section) {
-      showMessage(
-        output,
+      showBoth(
         "The integrated report does not contain an agricultural risk assessment section.",
       );
       return;
@@ -248,17 +256,15 @@
 
     if (section.status === "error") {
       const message =
-        section.error && section.error.message
-          ? section.error.message
-          : "The agricultural risk assessment could not be generated.";
+        section.error?.message ||
+        "The agricultural risk assessment could not be generated.";
 
-      showMessage(output, message, "analysis-error-state");
+      showBoth(message, "analysis-error-state");
       return;
     }
 
     if (section.status !== "available" || !section.data) {
-      showMessage(
-        output,
+      showBoth(
         "Agricultural risk assessment evidence is unavailable.",
       );
       return;
@@ -267,6 +273,7 @@
     const data = section.data;
     const context = report.analysisContext || {};
 
+    // RIGHT RAIL: concise assessment summary.
     const scope = createElement(
       "div",
       "crop-intelligence-section",
@@ -296,11 +303,19 @@
       createElement(
         "p",
         "",
+        `Identified findings: ${Number(data.findingCount) || 0}`,
+      ),
+    );
+
+    scope.appendChild(
+      createElement(
+        "p",
+        "",
         `Method: ${data.method || "Not specified"} | Version: ${data.version || "Not specified"}`,
       ),
     );
 
-    output.appendChild(scope);
+    summaryOutput.appendChild(scope);
 
     const summary = createElement(
       "div",
@@ -308,15 +323,16 @@
     );
 
     renderSummary(summary, data);
-    output.appendChild(summary);
+    summaryOutput.appendChild(summary);
 
+    // BOTTOM RAIL: individual evidence and limitations.
     const findings = createElement(
       "div",
       "crop-intelligence-section",
     );
 
     renderFindings(findings, data.findings);
-    output.appendChild(findings);
+    detailsOutput.appendChild(findings);
 
     const unavailable = createElement(
       "div",
@@ -329,10 +345,10 @@
     );
 
     if (unavailable.childElementCount > 0) {
-      output.appendChild(unavailable);
+      detailsOutput.appendChild(unavailable);
     }
 
-    output.appendChild(
+    detailsOutput.appendChild(
       createElement(
         "p",
         "analysis-empty-state",

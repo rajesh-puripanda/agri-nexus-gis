@@ -188,8 +188,22 @@
       remoteBottomRail?.classList.toggle(
         "workspace-hidden",
         workspace !== "remote" &&
-          workspace !== "crop"
+          workspace !== "crop" &&
+          workspace !== "risk"
       );
+      const riskDetails =
+        document.getElementById("agriculturalRiskDetails");
+
+      riskDetails?.classList.toggle(
+        "is-hidden",
+        workspace !== "risk"
+      );
+
+      if (workspace === "risk") {
+        document
+          .getElementById("remoteSensingObservationResults")
+          ?.classList.add("is-hidden");
+      }
 
       const remoteRail =
         document.getElementById(
@@ -384,8 +398,22 @@
     remoteBottomRail?.classList.toggle(
       "workspace-hidden",
       workspace !== "remote" &&
-        workspace !== "crop"
+        workspace !== "crop" &&
+        workspace !== "risk"
     );
+    const riskDetails =
+      document.getElementById("agriculturalRiskDetails");
+
+    riskDetails?.classList.toggle(
+      "is-hidden",
+      workspace !== "risk"
+    );
+
+    if (workspace === "risk") {
+      document
+        .getElementById("remoteSensingObservationResults")
+        ?.classList.add("is-hidden");
+    }
 
     const remoteRail =
       document.getElementById(

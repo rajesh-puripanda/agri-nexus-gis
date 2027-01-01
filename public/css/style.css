@@ -3075,9 +3075,15 @@ PRINT
   line-height: 1.35;
 }
 
-@media (max-width: 1200px) {
+/* @media (max-width: 1200px) {
   .agri-intelligence-panel {
     display: none;
+  }
+} */
+ /* Keep the Risk summary available at narrower desktop widths. */
+@media (max-width: 1200px) {
+  .agri-context-workspace > #agriculturalRiskRail:not(.is-hidden) {
+    display: flex;
   }
 }
 /* ============================================================
@@ -4035,12 +4041,19 @@ PRINT
   content: "▸";
 }
 /* Crop Intelligence: occupy the full right-rail height. */
-.agri-context-workspace:has(> :is(#cropIntelligenceRail, #trendsRail):not(.is-hidden))
+/* .agri-context-workspace:has(> :is(#cropIntelligenceRail, #trendsRail):not(.is-hidden))
 > .agri-context-content {
+  display: none;
+} */
+/* Agricultural Intelligence rails occupy the full right-rail height. */
+.agri-context-workspace:has(
+  > :is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail):not(.is-hidden)
+) > .agri-context-content {
   display: none;
 }
 
-.agri-context-workspace > :is(#cropIntelligenceRail, #trendsRail) {
+.agri-context-workspace >
+  :is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail):not(.is-hidden) {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
@@ -4049,10 +4062,6 @@ PRINT
   min-height: 0;
   margin: 0;
   overflow: hidden;
-}
-.agri-context-workspace >
-  :is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail).is-hidden {
-  display: none;
 }
 
 :is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail)
@@ -4134,4 +4143,57 @@ PRINT
 
 .selected-sample-clear-button:hover {
   background: #fbefee;
+}
+
+/* ============================================================
+   AGRICULTURAL RISK — SUMMARY
+============================================================ */
+
+#agriculturalRiskAssessmentOutput {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#agriculturalRiskAssessmentOutput
+.crop-intelligence-section {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #d6e2dc;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+#agriculturalRiskAssessmentOutput
+.crop-intelligence-section h4 {
+  margin: 0 0 10px;
+  color: #244b3b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#agriculturalRiskAssessmentOutput
+.crop-intelligence-section p {
+  margin: 6px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#agriculturalRiskAssessmentOutput
+.risk-assessment-summary {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#agriculturalRiskAssessmentOutput
+.risk-assessment-summary li {
+  padding: 8px 10px;
+  border-left: 3px solid #7b9d89;
+  border-radius: 4px;
+  background: #f3f7f4;
+  font-size: 12px;
+  line-height: 1.4;
 }
