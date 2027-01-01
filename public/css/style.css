@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
 public/css/style.css
 ====================
 
@@ -4196,4 +4196,105 @@ PRINT
   background: #f3f7f4;
   font-size: 12px;
   line-height: 1.4;
+}
+
+/* ============================================================
+   APPLICATION WELCOME SCREEN
+   ============================================================ */
+
+.application-welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+  padding: 24px;
+
+  background: linear-gradient(145deg, #eaf2ed, #f7f9f7);
+}
+
+.application-welcome-screen.is-hidden {
+  display: none;
+}
+
+.application-welcome-panel {
+  width: min(680px, 100%);
+  padding: 38px 32px;
+
+  background: #ffffff;
+  border: 1px solid #dce5e0;
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(25, 65, 48, 0.14);
+
+  text-align: center;
+}
+
+.application-brand-logo {
+  display: block;
+  width: min(300px, 80%);
+  height: auto;
+  margin: 0 auto 22px;
+  object-fit: contain;
+}
+
+.application-welcome-panel h1 {
+  margin: 0;
+  color: #21483b;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.application-welcome-subtitle {
+  margin: 8px 0 26px;
+  color: #64776f;
+  font-size: 15px;
+}
+
+.application-welcome-authors {
+  margin: 0 auto 26px;
+  color: #40564b;
+}
+
+.application-welcome-authors h2 {
+  margin: 0 0 12px;
+  color: #21483b;
+  font-size: 16px;
+}
+
+.application-welcome-authors p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.application-launch-button {
+  padding: 12px 28px;
+  color: #ffffff;
+  background: #2f7d5f;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.application-launch-button:hover {
+  background: #245f49;
+}
+
+.application-processing-lock-panel .application-brand-logo {
+  width: min(220px, 75%);
+  margin-bottom: 22px;
+}
+
+@media (max-width: 600px) {
+  .application-welcome-panel {
+    padding: 28px 20px;
+  }
+
+  .application-welcome-panel h1 {
+    font-size: 25px;
+  }
 }

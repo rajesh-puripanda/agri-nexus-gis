@@ -34,6 +34,37 @@
   </head>
 
   <body>
+    <section
+      id="applicationWelcomeScreen"
+      class="application-welcome-screen"
+      aria-labelledby="applicationWelcomeTitle"
+    >
+      <div class="application-welcome-panel">
+        <img
+          class="application-brand-logo"
+          src="/assets/branding/VanaralU_Logo.png"
+          alt="VanaralU logo"
+        />
+
+        <h1 id="applicationWelcomeTitle">AgriNexus GIS</h1>
+        <p class="application-welcome-subtitle">
+          Integrated Agricultural Intelligence through GIS
+        </p>
+
+        <div class="application-welcome-authors">
+          <h2>Author Credits</h2>
+          <p>Naresh Kumar Puripanda</p>
+          <p>Rajesh Kumar Puripanda</p>
+          <p>Lakshya Puripanda</p>
+          <p>Vasanthi Chandaka</p>
+        </div>
+
+        <button id="launchApplication" class="application-launch-button"
+          type="button">
+          Launch AgriNexus GIS
+        </button>
+      </div>
+    </section>
     <!-- =====================================================
          APPLICATION PROCESSING LOCK
          ===================================================== -->
@@ -49,6 +80,11 @@
         role="status"
         aria-label="Application processing"
       >
+        <img
+          class="application-brand-logo"
+          src="/assets/branding/VanaralU_Logo.png"
+          alt="VanaralU logo"
+        />
         <div
           class="application-processing-spinner"
           aria-hidden="true"

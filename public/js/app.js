@@ -367,7 +367,31 @@ document.addEventListener(
   },
 );
 
-document.addEventListener("DOMContentLoaded", initializeApplication);
+document.addEventListener("DOMContentLoaded", () => {
+  const launchButton = document.getElementById("launchApplication");
+  const welcomeScreen = document.getElementById(
+    "applicationWelcomeScreen",
+  );
+
+  if (!launchButton || !welcomeScreen) {
+    initializeApplication();
+    return;
+  }
+
+  launchButton.addEventListener(
+    "click",
+    async () => {
+      launchButton.disabled = true;
+      launchButton.textContent = "Launching...";
+
+      welcomeScreen.classList.add("is-hidden");
+      welcomeScreen.setAttribute("aria-hidden", "true");
+
+      await initializeApplication();
+    },
+    { once: true },
+  );
+});
 
 // ============================================================
 // APPLICATION INITIALIZATION
