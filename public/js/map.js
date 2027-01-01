@@ -182,13 +182,6 @@ function initializeAnalyticalToolbarControls() {
 
   const thematicAnalysisToggle =
     document.getElementById("thematicAnalysisToggle");
-
-  const spatialInterpolationToggle =
-    document.getElementById("spatialInterpolationToggle");
-
-  const fertilityZoningToggle =
-    document.getElementById("fertilityZoningToggle");
-
   if (mapParameterToggle) {
     mapParameterToggle.addEventListener("click", () => {
       if (!thematicMapControl || !map) {
@@ -303,58 +296,12 @@ function initializeAnalyticalToolbarControls() {
     });
   }
 
-  if (spatialInterpolationToggle) {
-    spatialInterpolationToggle.addEventListener("click", () => {
-      if (!interpolationControl || !map) {
-        return;
-      }
-
-      const container =
-        interpolationControl.getContainer();
-
-      if (!container) {
-        return;
-      }
-
-      const isVisible =
-        container.style.display !== "none";
-
-      container.style.display =
-        isVisible ? "none" : "";
-
-      spatialInterpolationToggle.setAttribute(
-        "aria-expanded",
-        String(!isVisible),
-      );
-    });
-  }
-
-  if (fertilityZoningToggle) {
-    fertilityZoningToggle.addEventListener("click", () => {
-      if (
-        typeof window.toggleFertilityZoningControl !==
-        "function"
-      ) {
-        return;
-      }
-
-      const visible =
-        window.toggleFertilityZoningControl();
-
-      fertilityZoningToggle.setAttribute(
-        "aria-expanded",
-        String(visible),
-      );
-    });
-  }
 }
 
 function hideInitialAnalyticalControls() {
   const controls = [
     thematicMapControl,
     spatialQueryControl,
-    interpolationControl,
-    fertilityZoningControl,
     thematicAnalysisControl,
     thematicLegendControl,
     interpolationLegendControl,
@@ -426,29 +373,6 @@ function hideInitialAnalyticalControls() {
     );
   }
 
-  const spatialInterpolationToggle =
-    document.getElementById(
-      "spatialInterpolationToggle",
-    );
-
-  if (spatialInterpolationToggle) {
-    spatialInterpolationToggle.setAttribute(
-      "aria-expanded",
-      "false",
-    );
-  }
-
-  const fertilityZoningToggle =
-    document.getElementById(
-      "fertilityZoningToggle",
-    );
-
-  if (fertilityZoningToggle) {
-    fertilityZoningToggle.setAttribute(
-      "aria-expanded",
-      "false",
-    );
-  }
 }
 
 // ============================================================
@@ -2672,37 +2596,32 @@ function initializeInterpolationControl() {
     return;
   }
 
-  interpolationControl = L.control({
-    position: "topleft",
-  });
+  const container = document.getElementById(
+    "interpolationControlContent",
+  );
 
-  interpolationControl.onAdd = function () {
-    const container = L.DomUtil.create(
-      "div",
-      "soil-interpolation-control",
-    );
+  if (!container) {
+    console.error("Interpolation rail content not found.");
+    return;
+  }
 
-    container.setAttribute(
-      "aria-label",
-      "Soil interpolation controls",
-    );
-
-    if (typeof buildInterpolationControl === "function") {
-      buildInterpolationControl(container, interpolationConfiguration, {
-        onGenerate: generateInterpolationSurface,
-        onClear: clearInterpolationSurface,
-      });
-    }
-
-    L.DomEvent.disableClickPropagation(container);
-    L.DomEvent.disableScrollPropagation(container);
-
-    return container;
+  interpolationControl = {
+    getContainer: () => container,
   };
 
-  interpolationControl.addTo(map);
+  if (typeof buildInterpolationControl === "function") {
+    buildInterpolationControl(
+      container,
+      interpolationConfiguration,
+      {
+        onGenerate: generateInterpolationSurface,
+        onClear: clearInterpolationSurface,
+      },
+      { rail: true },
+    );
+  }
 
-  console.log("Interpolation control initialized.");
+  console.log("Interpolation workspace initialized.");
 }
 
 function getInterpolationStatusContainer() {
@@ -2726,9 +2645,6 @@ function getInterpolationStatusContainer() {
     statusContainer.setAttribute("aria-label", "Interpolation status");
 
     container.appendChild(statusContainer);
-
-    L.DomEvent.disableClickPropagation(statusContainer);
-    L.DomEvent.disableScrollPropagation(statusContainer);
   }
 
   return statusContainer;

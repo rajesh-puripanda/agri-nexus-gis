@@ -24,6 +24,7 @@ function buildInterpolationControl(
   container,
   configuration,
   callbacks = {},
+  options = {},
 ) {
   if (!container) {
     return;
@@ -45,25 +46,25 @@ function buildInterpolationControl(
   header.appendChild(title);
 
   // ----------------------------------------------------------
-  // Move button
+  // Move button (map controls only)
   // ----------------------------------------------------------
 
-  const moveButton = document.createElement("button");
+  if (!options.rail) {
+    const moveButton = document.createElement("button");
 
-  moveButton.type = "button";
-  moveButton.className =
-    "analytical-control-move-button";
-  moveButton.textContent = "↕";
+    moveButton.type = "button";
+    moveButton.className =
+      "analytical-control-move-button";
+    moveButton.textContent = "↕";
+    moveButton.title = "Move Spatial Interpolation panel";
 
-  moveButton.title =
-    "Move Spatial Interpolation panel";
+    moveButton.setAttribute(
+      "aria-label",
+      "Move Spatial Interpolation panel",
+    );
 
-  moveButton.setAttribute(
-    "aria-label",
-    "Move Spatial Interpolation panel",
-  );
-
-  header.appendChild(moveButton);
+    header.appendChild(moveButton);
+  }
 
   // ----------------------------------------------------------
   // Collapse / expand button
@@ -99,17 +100,22 @@ function buildInterpolationControl(
   container.appendChild(header);
 
   // ----------------------------------------------------------
-  // Enable panel movement
+  // Enable panel movement (map controls only)
   // ----------------------------------------------------------
+  let moveButton = null;
 
-  if (
-    typeof window.enableMovableAnalyticalControl ===
-    "function"
-  ) {
-    window.enableMovableAnalyticalControl(
-      container,
-      moveButton,
-    );
+  if (!options.rail) {
+    moveButton = document.createElement("button");
+
+    if (
+      typeof window.enableMovableAnalyticalControl ===
+      "function"
+    ) {
+      window.enableMovableAnalyticalControl(
+        container,
+        moveButton,
+      );
+    }
   }
 
   // ----------------------------------------------------------

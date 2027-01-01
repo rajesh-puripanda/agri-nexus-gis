@@ -42,6 +42,12 @@
       mapTool: true,
     },
 
+    interpolation: {
+      label: "Interpolation",
+      available: true,
+      mapTool: true,
+    },
+
     risk: {
       label: "Risk",
       available: true,
@@ -241,6 +247,14 @@
       agriculturalRiskRail?.classList.toggle(
         "is-hidden",
         workspace !== "risk"
+      );
+
+      const interpolationRail =
+        document.getElementById("interpolationRail");
+
+      interpolationRail?.classList.toggle(
+        "is-hidden",
+        workspace !== "interpolation"
       );
 
       activeWorkspace =
@@ -565,6 +579,41 @@
     );
   }
 
+  function initializeSpatialAnalysisTabs() {
+    const tabs = [
+      {
+        button: document.getElementById("interpolationTab"),
+        panel: document.getElementById("interpolationTabPanel"),
+      },
+      {
+        button: document.getElementById("fertilityZoningTab"),
+        panel: document.getElementById("fertilityZoningTabPanel"),
+      },
+    ];
+
+    if (tabs.some((tab) => !tab.button || !tab.panel)) {
+      console.error("Spatial Analysis tabs are missing.");
+      return false;
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.button.addEventListener("click", () => {
+        tabs.forEach((item, itemIndex) => {
+          const active = itemIndex === index;
+
+          item.button.classList.toggle("is-active", active);
+          item.button.setAttribute("aria-selected", String(active));
+          item.button.tabIndex = active ? 0 : -1;
+          item.panel.hidden = !active;
+        });
+      });
+
+      tab.button.tabIndex = index === 0 ? 0 : -1;
+    });
+
+    return true;
+  }
+
   function initializeWorkspaceNavigation() {
     const navigation =
       document.querySelector(
@@ -600,6 +649,9 @@
 
   window.initializeWorkspaceNavigation =
     initializeWorkspaceNavigation;
+
+  window.initializeSpatialAnalysisTabs =
+    initializeSpatialAnalysisTabs;
 
   window.getActiveWorkspace =
     getActiveWorkspace;

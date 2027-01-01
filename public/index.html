@@ -121,6 +121,13 @@
 
         <button type="button"
                 class="agri-workspace-nav-item"
+                data-workspace="interpolation">
+          <span class="agri-workspace-nav-icon"></span>
+          <span>Interpolation</span>
+        </button>
+
+        <button type="button"
+                class="agri-workspace-nav-item"
                 data-workspace="remote">
           <span class="agri-workspace-nav-icon"></span>
           <span>Remote</span>
@@ -265,38 +272,6 @@
               <path d="M8 9h8M8 12h5M8 15h7"></path>
             </svg>
           </button>
-
-          <button
-            type="button"
-            id="spatialInterpolationToggle"
-            class="map-operational-button map-icon-button"
-            title="Spatial Interpolation"
-            aria-label="Spatial Interpolation"
-            aria-expanded="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 17c3-7 5-7 8-2s5 5 8-8"></path>
-              <circle cx="4" cy="17" r="1.5"></circle>
-              <circle cx="12" cy="15" r="1.5"></circle>
-              <circle cx="20" cy="7" r="1.5"></circle>
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            id="fertilityZoningToggle"
-            class="map-operational-button map-icon-button"
-            title="Fertility Zoning"
-            aria-label="Fertility Zoning"
-            aria-expanded="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3l8 5-8 5-8-5 8-5z"></path>
-              <path d="M4 12l8 5 8-5"></path>
-              <path d="M4 16l8 5 8-5"></path>
-            </svg>
-          </button>
-
           </div>
         <div id="map" class="map-container"></div>
       </section>
@@ -361,6 +336,8 @@
             id="remoteSensingRailContent"
             class="agri-intelligence-panel-content"
           >
+
+          </div>
 
           <div class="remote-sensing-index-categories">
 
@@ -457,13 +434,13 @@
 
                 <section id="remoteSensingFrequencyPanel" class="remote-sensing-classification-panel remote-sensing-analysis-panel" role="tabpanel" aria-labelledby="remoteSensingFrequencyTab" hidden>
                   <h3>Bare Soil Frequency</h3>
-                  <p>Observation range: 8–28 September 2026</p>
+                  <p>Observation range: 8â€“28 September 2026</p>
                   <button id="remoteSensingBareSoilFrequencyButton" class="remote-sensing-classification-button" type="button">Show Bare Soil Frequency</button>
                   <p class="remote-sensing-classification-warning">Provisional and uncalibrated. Bare-soil evidence uses NDVI &lt; 0.2 and BSI &ge; 0.2. Frequency represents the proportion of 2 observations meeting these rules; ground validation has not been established.</p>
                   <div class="remote-sensing-classification-legend bare-soil-frequency-legend">
-                    <div><span class="classification-swatch frequency-zero"></span>0% — 0 of 2 observations</div>
-                    <div><span class="classification-swatch frequency-half"></span>50% — 1 of 2 observations</div>
-                    <div><span class="classification-swatch frequency-full"></span>100% — 2 of 2 observations</div>
+                    <div><span class="classification-swatch frequency-zero"></span>0% â€” 0 of 2 observations</div>
+                    <div><span class="classification-swatch frequency-half"></span>50% â€” 1 of 2 observations</div>
+                    <div><span class="classification-swatch frequency-full"></span>100% â€” 2 of 2 observations</div>
                     <div><span class="classification-swatch nodata"></span>NoData (transparent)</div>
                   </div>
                 </section>
@@ -516,7 +493,7 @@
                 <span id="remoteSensingIndexLegendMax">Max</span>
               </div>
               <div class="remote-sensing-index-legend-note">
-                Blue → Green → Red
+                Blue â†’ Green â†’ Red
               </div>
             </div>
             </div>
@@ -617,7 +594,7 @@
             <details class="crop-intelligence-section">
               <summary>Agricultural Decision Support</summary>
               <p>
-                Suitability maps · Condition maps · Alerts · Explanations ·
+                Suitability maps Â· Condition maps Â· Alerts Â· Explanations Â·
                 Evidence and confidence.
               </p>
               <div id="agriculturalDecisionSupportContent">
@@ -673,7 +650,7 @@
                 </div>
 
                 <div class="remote-sensing-index-legend-note">
-                  Blue → Green → Red
+                  Blue â†’ Green â†’ Red
                 </div>
               </div>
                             <hr />
@@ -706,14 +683,14 @@
                   Baseline Vegetation Classification
                 </div>
 
-                <div>1 — Very Low Vegetation</div>
-                <div>2 — Low Vegetation</div>
-                <div>3 — Moderate Vegetation</div>
-                <div>4 — High Vegetation</div>
-                <div>5 — Very High Vegetation</div>
+                <div>1 â€” Very Low Vegetation</div>
+                <div>2 â€” Low Vegetation</div>
+                <div>3 â€” Moderate Vegetation</div>
+                <div>4 â€” High Vegetation</div>
+                <div>5 â€” Very High Vegetation</div>
 
                 <div class="remote-sensing-index-legend-note">
-                  Class 0 — NoData
+                  Class 0 â€” NoData
                 </div>
               </div>
             </div>
@@ -800,7 +777,7 @@
                   id="cropTemporalChangeLegend"
                   class="index-legend"
                 >
-                  <h4>NDVI Change (Comparison − Baseline)</h4>
+                  <h4>NDVI Change (Comparison âˆ’ Baseline)</h4>
 
                   <div
                     class="index-legend-gradient"
@@ -818,7 +795,72 @@
             </details>
           </div>
         </section>
-      </div>
+        <section
+          id="interpolationRail"
+          class="agri-intelligence-panel is-hidden"
+          aria-labelledby="interpolationRailTitle"
+        >
+           <div class="agri-intelligence-panel-header">
+            <div>
+              <span class="agri-context-kicker">
+                SPATIAL ANALYSIS
+              </span>
+              <h2 id="interpolationRailTitle">
+                Spatial Analysis
+              </h2>
+            </div>
+          </div>
+
+          <div
+            id="interpolationRailContent"
+            class="agri-intelligence-panel-content"
+          >
+            <div
+              class="remote-sensing-analysis-tabs"
+              role="tablist"
+              aria-label="Spatial analysis tools"
+            >
+              <button
+                id="interpolationTab"
+                class="remote-sensing-analysis-tab is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="interpolationTabPanel"
+              >
+                Interpolation
+              </button>
+
+              <button
+                id="fertilityZoningTab"
+                class="remote-sensing-analysis-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="fertilityZoningTabPanel"
+              >
+                Fertility Zoning
+              </button>
+            </div>
+
+            <div
+              id="interpolationTabPanel"
+              role="tabpanel"
+              aria-labelledby="interpolationTab"
+            >
+              <div id="interpolationControlContent"></div>
+            </div>
+
+            <div
+              id="fertilityZoningTabPanel"
+              role="tabpanel"
+              aria-labelledby="fertilityZoningTab"
+              hidden
+            >
+              <div id="fertilityZoningRailContent"></div>
+            </div>
+          </div>
+        </section>
         <section
           id="agriculturalRiskRail"
           class="agri-intelligence-panel is-hidden"
@@ -868,8 +910,6 @@
         </section>
 
     </aside>
-
-  </div>
 
   <section
     id="remoteSensingBottomRail"
@@ -1088,8 +1128,7 @@
             </div>
           </section>
     </div>
-  </section>
-
+  </div>
   <!-- ===================================================
        PHASE 11.7  HISTORICAL REPORT WORKSPACE
        Full-width historical analysis below the GIS workspace.

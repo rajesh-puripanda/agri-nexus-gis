@@ -46,16 +46,6 @@ function buildFertilityZoningControl(container, configuration, callbacks = {}) {
         </div>
 
         <div class="soil-fertility-zoning-header-actions">
-
-          <button
-            type="button"
-            class="analytical-control-move-button"
-            title="Move Fertility Zoning panel"
-            aria-label="Move Fertility Zoning panel"
-          >
-            ↕
-          </button>
-
           <button
             type="button"
             id="soilFertilityZoningPanelToggle"
@@ -174,10 +164,6 @@ function buildFertilityZoningControl(container, configuration, callbacks = {}) {
     </div>
   `;
 
-  const moveButton = container.querySelector(
-    ".analytical-control-move-button",
-  );
-
   const panelToggle = container.querySelector(
     "#soilFertilityZoningPanelToggle",
   );
@@ -197,13 +183,6 @@ function buildFertilityZoningControl(container, configuration, callbacks = {}) {
   const visibilityCheckbox = container.querySelector(
     "#soilFertilityZoningVisibility",
   );
-
-  if (
-    moveButton &&
-    typeof window.enableMovableAnalyticalControl === "function"
-  ) {
-    window.enableMovableAnalyticalControl(container, moveButton);
-  }
 
   if (panelToggle) {
     panelToggle.addEventListener("click", function (event) {

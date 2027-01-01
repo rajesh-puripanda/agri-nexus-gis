@@ -124,7 +124,12 @@ function normalizeFertilityZoneClass(fertilityClass) {
 //
 // ============================================================
 function initializeFertilityZoningControl() {
-  if (!map) {
+  const container = document.getElementById(
+    "fertilityZoningRailContent",
+  );
+
+  if (!container) {
+    console.error("Fertility zoning rail container not found.");
     return null;
   }
 
@@ -132,73 +137,23 @@ function initializeFertilityZoningControl() {
     return fertilityZoningControl;
   }
 
-  fertilityZoningControl = L.control({
-    position: "topright",
-  });
-
-  fertilityZoningControl.onAdd = function () {
-    const container = L.DomUtil.create("div", "soil-fertility-zoning-control");
-
-    container.setAttribute(
-      "aria-label",
-      "Overall soil fertility zoning controls",
-    );
-
-    if (typeof buildFertilityZoningControl === "function") {
-      buildFertilityZoningControl(container, fertilityZoningConfiguration, {
-        onGenerate: generateFertilityZoning,
-
-        onClear: clearFertilityZoning,
-
-        onVisibilityChange: setFertilityZoningVisible,
-      });
-    }
-
-    L.DomEvent.disableClickPropagation(container);
-
-    L.DomEvent.disableScrollPropagation(container);
-
-    return container;
+  fertilityZoningControl = {
+    getContainer: () => container,
   };
 
-  fertilityZoningControl.addTo(map);
+  if (typeof buildFertilityZoningControl === "function") {
+    buildFertilityZoningControl(container, fertilityZoningConfiguration, {
+      onGenerate: generateFertilityZoning,
+      onClear: clearFertilityZoning,
+      onVisibilityChange: setFertilityZoningVisible,
+    });
+  }
 
-  console.log("Fertility zoning control initialized.");
+  console.log("Fertility zoning workspace initialized.");
 
   return fertilityZoningControl;
 }
-function toggleFertilityZoningControl() {
-  if (!map) {
-    return false;
-  }
 
-  if (!fertilityZoningControl) {
-    initializeFertilityZoningControl();
-  }
-
-  if (!fertilityZoningControl) {
-    return false;
-  }
-
-  const container = fertilityZoningControl.getContainer();
-
-  if (!container) {
-    return false;
-  }
-
-  const isVisible = container.style.display !== "none";
-
-  if (isVisible) {
-    container.style.display = "none";
-  } else {
-    container.style.display = "";
-  }
-
-  return !isVisible;
-}
-
-window.toggleFertilityZoningControl =
-  toggleFertilityZoningControl;
 // ============================================================
 // LOAD FERTILITY ZONING CONFIGURATION
 // ============================================================

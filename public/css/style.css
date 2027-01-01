@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
 public/css/style.css
 ====================
 
@@ -4047,13 +4047,13 @@ PRINT
 } */
 /* Agricultural Intelligence rails occupy the full right-rail height. */
 .agri-context-workspace:has(
-  > :is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail):not(.is-hidden)
+  > :is(#cropIntelligenceRail, #trendsRail, #interpolationRail, #agriculturalRiskRail):not(.is-hidden)
 ) > .agri-context-content {
   display: none;
 }
 
 .agri-context-workspace >
-  :is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail):not(.is-hidden) {
+  :is(#cropIntelligenceRail, #trendsRail, #interpolationRail, #agriculturalRiskRail):not(.is-hidden) {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
@@ -4064,12 +4064,12 @@ PRINT
   overflow: hidden;
 }
 
-:is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail)
+:is(#cropIntelligenceRail, #trendsRail, #interpolationRail, #agriculturalRiskRail)
   > .agri-intelligence-panel-header {
   flex: 0 0 auto;
 }
 
-:is(#cropIntelligenceRail, #trendsRail, #agriculturalRiskRail)
+:is(#cropIntelligenceRail, #trendsRail, #interpolationRail, #agriculturalRiskRail)
   > .agri-intelligence-panel-content {
   flex: 1 1 auto;
   min-height: 0;

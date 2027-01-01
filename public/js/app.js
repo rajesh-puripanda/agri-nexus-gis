@@ -428,6 +428,13 @@ async function initializeApplication() {
     }
 
     if (
+      typeof window.initializeSpatialAnalysisTabs ===
+      "function"
+    ) {
+      window.initializeSpatialAnalysisTabs();
+    }
+
+    if (
       typeof window.initializeRemoteSensingTool ===
       "function"
     ) {
