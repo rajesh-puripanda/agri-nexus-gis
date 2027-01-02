@@ -44,6 +44,14 @@
 // GLOBAL MAP STATE
 // ============================================================
 let map = null;
+// ============================================================
+// MAP VIEW HISTORY
+// ============================================================
+let mapViewHistory = [];
+let mapViewHistoryIndex = -1;
+let mapViewHistoryNavigationInProgress = false;
+
+const MAP_VIEW_HISTORY_LIMIT = 50;
 let soilMarkers = [];
 let selectedSoilSample = null;
 
@@ -168,6 +176,179 @@ const THEMATIC_PRESENTATION_CATEGORIES = {
 
 function getMap() {
   return map;
+}
+
+// ============================================================
+// MAP VIEW HISTORY MANAGEMENT
+// ============================================================
+
+function getCurrentMapView() {
+  if (!map) {
+    return null;
+  }
+
+  const center = map.getCenter();
+
+  return {
+    center: {
+      lat: center.lat,
+      lng: center.lng,
+    },
+    zoom: map.getZoom(),
+  };
+}
+
+function areMapViewsEqual(first, second) {
+  if (!first || !second) {
+    return false;
+  }
+
+  return (
+    Math.abs(first.center.lat - second.center.lat) < 0.0000001 &&
+    Math.abs(first.center.lng - second.center.lng) < 0.0000001 &&
+    Math.abs(first.zoom - second.zoom) < 0.000001
+  );
+}
+
+function updateMapViewHistoryButtons() {
+  const previousButton =
+    document.getElementById("zoomPrevious");
+
+  const nextButton =
+    document.getElementById("zoomNext");
+
+  if (previousButton) {
+    previousButton.disabled = mapViewHistoryIndex <= 0;
+  }
+
+  if (nextButton) {
+    nextButton.disabled =
+      mapViewHistoryIndex < 0 ||
+      mapViewHistoryIndex >= mapViewHistory.length - 1;
+  }
+}
+
+function recordMapView() {
+  if (!map || mapViewHistoryNavigationInProgress) {
+    return;
+  }
+
+  const currentView = getCurrentMapView();
+  const previousView =
+    mapViewHistory[mapViewHistoryIndex];
+
+  if (areMapViewsEqual(previousView, currentView)) {
+    return;
+  }
+
+  mapViewHistory = mapViewHistory.slice(
+    0,
+    mapViewHistoryIndex + 1,
+  );
+
+  mapViewHistory.push(currentView);
+
+  if (mapViewHistory.length > MAP_VIEW_HISTORY_LIMIT) {
+    mapViewHistory.shift();
+  }
+
+  mapViewHistoryIndex = mapViewHistory.length - 1;
+
+  updateMapViewHistoryButtons();
+}
+
+function navigateMapViewHistory(direction) {
+  if (!map) {
+    return;
+  }
+
+  const targetIndex = mapViewHistoryIndex + direction;
+
+  if (
+    targetIndex < 0 ||
+    targetIndex >= mapViewHistory.length
+  ) {
+    return;
+  }
+
+  const targetView = mapViewHistory[targetIndex];
+
+  mapViewHistoryIndex = targetIndex;
+  mapViewHistoryNavigationInProgress = true;
+
+  try {
+    map.setView(
+      [targetView.center.lat, targetView.center.lng],
+      targetView.zoom,
+      { animate: false },
+    );
+  } finally {
+    mapViewHistoryNavigationInProgress = false;
+    updateMapViewHistoryButtons();
+  }
+}
+function initializeMapViewHistory() {
+  if (!map) {
+    return;
+  }
+
+  const previousButton =
+    document.getElementById("zoomPrevious");
+
+  const nextButton =
+    document.getElementById("zoomNext");
+
+  if (!previousButton || !nextButton) {
+    console.warn("Map view history buttons were not found.");
+    return;
+  }
+
+  mapViewHistory = [getCurrentMapView()];
+  mapViewHistoryIndex = 0;
+
+  previousButton.addEventListener("click", () => {
+    navigateMapViewHistory(-1);
+  });
+
+  nextButton.addEventListener("click", () => {
+    navigateMapViewHistory(1);
+  });
+
+  map.on("moveend", recordMapView);
+
+  updateMapViewHistoryButtons();
+}
+
+function resetMapViewHistory() {
+  console.log("[Map View History] Reset requested.", {
+    mapReady: Boolean(map),
+    previousButtonFound: Boolean(
+      document.getElementById("zoomPrevious"),
+    ),
+    nextButtonFound: Boolean(
+      document.getElementById("zoomNext"),
+    ),
+  });
+
+  if (!map) {
+    console.warn("[Map View History] Map is unavailable.");
+    return;
+  }
+
+  mapViewHistory = [getCurrentMapView()];
+  mapViewHistoryIndex = 0;
+  mapViewHistoryNavigationInProgress = false;
+
+  updateMapViewHistoryButtons();
+
+  console.log("[Map View History] Reset completed.", {
+    historyLength: mapViewHistory.length,
+    historyIndex: mapViewHistoryIndex,
+    previousDisabled:
+      document.getElementById("zoomPrevious")?.disabled,
+    nextDisabled:
+      document.getElementById("zoomNext")?.disabled,
+  });
 }
 
 function initializeAnalyticalToolbarControls() {
@@ -500,7 +681,8 @@ function initializeMap() {
     initializeInterpolationStatusControl();
     initializeFertilityZoningControl();
     initializeCursorCoordinateControl();
-    
+    initializeMapViewHistory();
+
     if (typeof window.initializeSpatialQuery === "function") {
       window.initializeSpatialQuery({ map });
     }
@@ -3516,6 +3698,7 @@ const MAP_SPATIAL_QUERY_API_BASE = "/api/soil-analysis/query";
 window.initializeMap = initializeMap;
 window.getMap = getMap;
 window.clearMapError = clearMapError;
+window.resetMapViewHistory = resetMapViewHistory;
 
 /* ------------------------------------------------------------
    SOIL SAMPLE MAP

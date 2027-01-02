@@ -1914,6 +1914,13 @@ SAMPLE LABEL TOGGLE
   outline-offset: 1px;
 }
 
+.map-view-history-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  filter: grayscale(1);
+}
 /* ============================================================
 SOIL SAMPLE MARKERS
 ============================================================ */

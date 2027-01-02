@@ -317,6 +317,10 @@ async function restoreAgriNexusWorkspaceState() {
       await window.generateFertilityZoning(request);
     }
 
+    if (typeof window.resetMapViewHistory === "function") {
+      window.resetMapViewHistory();
+    }
+
     console.log(
       "AgriNexus GIS workspace state restored successfully.",
     );
@@ -441,6 +445,10 @@ async function initializeApplication() {
       "function"
     ) {
       await window.restoreAgriNexusWorkspaceState();
+    }
+
+    if (typeof window.resetMapViewHistory === "function") {
+      window.resetMapViewHistory();
     }
 
     
