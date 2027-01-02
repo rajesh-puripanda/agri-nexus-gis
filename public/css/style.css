@@ -4301,3 +4301,29 @@ PRINT
     font-size: 25px;
   }
 }
+
+.application-brand-copyright {
+  margin: -14px auto 18px;
+  color: #64786d;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  line-height: 1.4;
+  text-align: center;
+}
+.map-brand-copyright {
+  position: absolute;
+  right: 8px;
+  bottom: 28px;
+  z-index: 1000;
+  padding: 3px 7px;
+  color: #64786d;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+  pointer-events: none;
+}
