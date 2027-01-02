@@ -4238,6 +4238,9 @@ PRINT
   width: min(300px, 80%);
   height: auto;
   margin: 0 auto 22px;
+  padding: 12px;
+  background: #21483b;
+  border-radius: 8px;
   object-fit: contain;
 }
 
